@@ -1,0 +1,12 @@
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\bin\Debug\net8.0\AracBakim.Entities.deps.json
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\bin\Debug\net8.0\AracBakim.Entities.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\bin\Debug\net8.0\AracBakim.Entities.pdb
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\AracBakim.Entities.csproj.AssemblyReference.cache
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\AracBakim.Entities.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\AracBakim.Entities.AssemblyInfoInputs.cache
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\AracBakim.Entities.AssemblyInfo.cs
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\AracBakim.Entities.csproj.CoreCompileInputs.cache
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\AracBakim.Entities.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\refint\AracBakim.Entities.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\AracBakim.Entities.pdb
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Entities\obj\Debug\net8.0\ref\AracBakim.Entities.dll

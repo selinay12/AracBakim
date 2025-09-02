@@ -1,0 +1,262 @@
+@model AracBakim.Entities.DTOs.MaintenanceDto
+
+@{
+    ViewData["Title"] = "Bakım Kaydı Detayı";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Bakım Kaydı Detayı</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Bakım Kayıtları</a></li>
+                    <li class="breadcrumb-item active">Detay</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-tools"></i> Bakım Kaydı #@Model.Id
+                        </h3>
+                        <div class="card-tools">
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i> Düzenle
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i> Sil
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Kayıt ID:</strong></td>
+                                        <td>@Model.Id</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Bakım Tarihi:</strong></td>
+                                        <td>
+                                            <span class="badge badge-info">
+                                                @Model.DateTime.ToString("dd.MM.yyyy")
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Oluşturulma Tarihi:</strong></td>
+                                        <td>
+                                            <span class="badge badge-secondary">
+                                                @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Maliyet:</strong></td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                @Model.Cost.ToString("C")
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Durum:</strong></td>
+                                        <td>
+                                            <span class="badge badge-primary">Tamamlandı</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label"><strong>Bakım Açıklaması:</strong></label>
+                            <div class="p-3 bg-light rounded">
+                                @if (!string.IsNullOrEmpty(Model.Description))
+                                {
+                                    @Model.Description
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Açıklama girilmemiş</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.Vehicle != null)
+                {
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-car"></i> Araç Bilgileri
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="info-box">
+                                        <span class="info-box-icon bg-info">
+                                            <i class="fas fa-hashtag"></i>
+                                        </span>
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">Kapı No</span>
+                                            <span class="info-box-number">@Model.Vehicle.DoorNo</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="info-box">
+                                        <span class="info-box-icon bg-success">
+                                            <i class="fas fa-route"></i>
+                                        </span>
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">Hat ID</span>
+                                            <span class="info-box-number">@Model.Vehicle.LineId</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="info-box">
+                                        <span class="info-box-icon bg-warning">
+                                            <i class="fas fa-id-card"></i>
+                                        </span>
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">Plaka</span>
+                                            <span class="info-box-number">@Model.Vehicle.NumberPlate</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-bar"></i> İstatistikler
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Vehicle != null)
+                        {
+                            <div class="info-box bg-light">
+                                <span class="info-box-icon bg-primary">
+                                    <i class="fas fa-tools"></i>
+                                </span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text">Toplam Bakım Sayısı</span>
+                                    <span class="info-box-number">@Model.Vehicle.TotalMaintenanceCount</span>
+                                </div>
+                            </div>
+
+                            <div class="info-box bg-light">
+                                <span class="info-box-icon bg-success">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text">Toplam Bakım Maliyeti</span>
+                                    <span class="info-box-number">@Model.Vehicle.TotalMaintenanceCost.ToString("C")</span>
+                                </div>
+                            </div>
+
+                            @if (Model.Vehicle.LastMaintenanceDate.HasValue)
+                            {
+                                <div class="info-box bg-light">
+                                    <span class="info-box-icon bg-info">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </span>
+                                    <div class="info-box-content">
+                                        <span class="info-box-text">Son Bakım Tarihi</span>
+                                        <span class="info-box-number">@Model.Vehicle.LastMaintenanceDate.Value.ToString("dd.MM.yyyy")</span>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <strong>Uyarı:</strong> Araç bilgileri yüklenemedi.
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clock"></i> Zaman Bilgileri
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Bakım Tarihi:</strong><br>
+                        <span class="text-muted">@Model.DateTime.ToString("dd MMMM yyyy, dddd")</span></p>
+                        
+                        <p><strong>Oluşturulma:</strong><br>
+                        <span class="text-muted">@Model.CreatedAt.ToString("dd MMMM yyyy HH:mm")</span></p>
+                        
+                        @{
+                            var timeDiff = DateTime.Now - Model.CreatedAt;
+                            var daysAgo = timeDiff.Days;
+                        }
+                        
+                        @if (daysAgo == 0)
+                        {
+                            <p><strong>Durum:</strong><br>
+                            <span class="text-success">Bugün oluşturuldu</span></p>
+                        }
+                        else if (daysAgo == 1)
+                        {
+                            <p><strong>Durum:</strong><br>
+                            <span class="text-info">@daysAgo gün önce oluşturuldu</span></p>
+                        }
+                        else
+                        {
+                            <p><strong>Durum:</strong><br>
+                            <span class="text-muted">@daysAgo gün önce oluşturuldu</span></p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-footer">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Listeye Dön
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Düzenle
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Sil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

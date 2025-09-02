@@ -1,0 +1,252 @@
+@model AracBakim.Entities.DTOs.ReportFilterDto
+@using AracBakim.Entities.DTOs
+@{
+    ViewData["Title"] = "Karşılaştırma Raporu";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-balance-scale mr-2"></i>
+                    Karşılaştırma Seçimi
+                </h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="ComparisonReport" method="post">
+                    <div class="form-group">
+                        <label asp-for="VehicleId" class="control-label">Araç Seçimi (Opsiyonel)</label>
+                        <select asp-for="VehicleId" class="form-control" asp-items="@(new SelectList(ViewBag.Vehicles ?? new List<VehicleDetailDto>(), "Id", "DisplayName"))">
+                            <option value="">-- Araç Seçiniz --</option>
+                        </select>
+                        <small class="form-text text-muted">Araç seçilmezse tüm araçlar karşılaştırılır</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label asp-for="Year" class="control-label">Yıl Seçimi (Opsiyonel)</label>
+                        <select asp-for="Year" class="form-control">
+                            <option value="">-- Yıl Seçiniz --</option>
+                            @if (ViewBag.Years != null)
+                            {
+                                @foreach (var year in ViewBag.Years)
+                                {
+                                    <option value="@year">@year</option>
+                                }
+                            }
+                        </select>
+                        <small class="form-text text-muted">Yıl seçilmezse tüm yıllar karşılaştırılır</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-info btn-block">
+                        <i class="fas fa-search mr-2"></i>
+                        Karşılaştırma Oluştur
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Bilgi
+                </h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Bu rapor, farklı araçlar veya yıllar arasında karşılaştırma yapmanızı sağlar.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success mr-2"></i>Araç karşılaştırması</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Yıl karşılaştırması</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Maliyet analizi</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Performans değerlendirmesi</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        @if (ViewBag.Reports != null && ((List<object>)ViewBag.Reports).Count > 0)
+        {
+            var reports = (List<object>)ViewBag.Reports;
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        Karşılaştırma Raporu
+                    </h3>
+                </div>
+                <div class="card-body">
+                    @foreach (var report in reports)
+                    {
+                        if (report is VehicleCostReportDto vehicleReport)
+                        {
+                            <div class="card card-outline card-primary mb-3">
+                                <div class="card-header">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-car mr-2"></i>
+                                        Araç Raporu: @vehicleReport.VehicleNumberPlate
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="info-box bg-info">
+                                                <span class="info-box-icon"><i class="fas fa-tools"></i></span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Toplam Bakım</span>
+                                                    <span class="info-box-number">@vehicleReport.TotalMaintenanceCount</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="info-box bg-success">
+                                                <span class="info-box-icon"><i class="fas fa-money-bill-wave"></i></span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Toplam Maliyet</span>
+                                                    <span class="info-box-number">@vehicleReport.TotalCost.ToString("C")</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else if (report is YearlyCostReportDto yearlyReport)
+                        {
+                            <div class="card card-outline card-success mb-3">
+                                <div class="card-header">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-calendar mr-2"></i>
+                                        Yıllık Rapor: @Model.Year
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="info-box bg-info">
+                                                <span class="info-box-icon"><i class="fas fa-tools"></i></span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Toplam Bakım</span>
+                                                    <span class="info-box-number">@yearlyReport.TotalMaintenanceCount</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="info-box bg-success">
+                                                <span class="info-box-icon"><i class="fas fa-money-bill-wave"></i></span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Toplam Maliyet</span>
+                                                    <span class="info-box-number">@yearlyReport.TotalCost.ToString("C")</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="info-box bg-warning">
+                                                <span class="info-box-icon"><i class="fas fa-car"></i></span>
+                                                <div class="info-box-content">
+                                                    <span class="info-box-text">Araç Sayısı</span>
+                                                    <span class="info-box-number">@yearlyReport.VehicleCount</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h5>Karşılaştırma Özeti</h5>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Rapor Türü</th>
+                                            <th>Toplam Bakım</th>
+                                            <th>Toplam Maliyet</th>
+                                            <th>Ortalama Maliyet</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            var totalMaintenance = 0;
+                                            var totalCost = 0m;
+                                            var reportCount = reports.Count;
+                                        }
+                                        
+                                        @foreach (var report in reports)
+                                        {
+                                            if (report is VehicleCostReportDto vehicleReport)
+                                            {
+                                                totalMaintenance += vehicleReport.TotalMaintenanceCount;
+                                                totalCost += vehicleReport.TotalCost;
+                                                <tr>
+                                                    <td>
+                                                        <span class="badge badge-primary">Araç: @vehicleReport.VehicleNumberPlate</span>
+                                                    </td>
+                                                    <td>@vehicleReport.TotalMaintenanceCount</td>
+                                                    <td>@vehicleReport.TotalCost.ToString("C")</td>
+                                                    <td>@vehicleReport.TotalCost.ToString("C")</td>
+                                                </tr>
+                                            }
+                                            else if (report is YearlyCostReportDto yearlyReport)
+                                            {
+                                                totalMaintenance += yearlyReport.TotalMaintenanceCount;
+                                                totalCost += yearlyReport.TotalCost;
+                                                <tr>
+                                                    <td>
+                                                        <span class="badge badge-success">Yıl: @Model.Year</span>
+                                                    </td>
+                                                    <td>@yearlyReport.TotalMaintenanceCount</td>
+                                                    <td>@yearlyReport.TotalCost.ToString("C")</td>
+                                                    <td>@(yearlyReport.TotalMaintenanceCount > 0 ? (yearlyReport.TotalCost / yearlyReport.TotalMaintenanceCount).ToString("C") : "0 ₺")</td>
+                                                </tr>
+                                            }
+                                        }
+                                        
+                                        @if (reportCount > 0)
+                                        {
+                                            <tr class="table-info">
+                                                <td><strong>TOPLAM</strong></td>
+                                                <td><strong>@totalMaintenance</strong></td>
+                                                <td><strong>@totalCost.ToString("C")</strong></td>
+                                                <td><strong>@(totalMaintenance > 0 ? (totalCost / totalMaintenance).ToString("C") : "0 ₺")</strong></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        Karşılaştırma Raporu
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center py-4">
+                        <i class="fas fa-balance-scale fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">Karşılaştırma Raporu Görüntülemek İçin Seçim Yapınız</h5>
+                        <p class="text-muted">Sol taraftan araç ve/veya yıl seçerek karşılaştırma raporunu görüntüleyebilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

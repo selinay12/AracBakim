@@ -1,0 +1,113 @@
+@model AracBakim.Entities.DTOs.VehicleUpdateDto
+@{
+    ViewData["Title"] = "Araç Düzenle";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">
+            <i class="fas fa-edit mr-2"></i>
+            Araç Düzenle - @Model.NumberPlate
+        </h3>
+        <div class="card-tools">
+            <a asp-action="Index" class="btn btn-secondary btn-sm">
+                <i class="fas fa-arrow-left mr-1"></i>
+                Geri Dön
+            </a>
+        </div>
+    </div>
+    <form asp-action="Edit" method="post">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="DoorNo" class="control-label">Kapı No</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">
+                                    <i class="fas fa-door-open"></i>
+                                </span>
+                            </div>
+                            <input asp-for="DoorNo" class="form-control" placeholder="Örn: A1, B2, C3" />
+                        </div>
+                        <span asp-validation-for="DoorNo" class="text-danger"></span>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="LineId" class="control-label">Hat ID</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">
+                                    <i class="fas fa-route"></i>
+                                </span>
+                            </div>
+                            <input asp-for="LineId" class="form-control" placeholder="Örn: HAT001, LINE-A" />
+                        </div>
+                        <span asp-validation-for="LineId" class="text-danger"></span>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="NumberPlate" class="control-label">Plaka</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">
+                                    <i class="fas fa-car"></i>
+                                </span>
+                            </div>
+                            <input asp-for="NumberPlate" class="form-control" placeholder="Örn: 34ABC123" />
+                        </div>
+                        <span asp-validation-for="NumberPlate" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>
+                        Güncelle
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times mr-2"></i>
+                        İptal
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Tüm alanlar zorunludur
+                    </small>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function () {
+            // Auto-format plaka input
+            $('#NumberPlate').on('input', function() {
+                var value = $(this).val().toUpperCase();
+                $(this).val(value);
+            });
+            
+            // Auto-format door no input
+            $('#DoorNo').on('input', function() {
+                var value = $(this).val().toUpperCase();
+                $(this).val(value);
+            });
+        });
+    </script>
+}

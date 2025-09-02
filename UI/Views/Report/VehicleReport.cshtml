@@ -1,0 +1,157 @@
+@model AracBakim.Entities.DTOs.ReportFilterDto
+@using AracBakim.Entities.DTOs
+@{
+    ViewData["Title"] = "Araç Bazında Rapor";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-car mr-2"></i>
+                    Araç Seçimi
+                </h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="VehicleReport" method="post">
+                    <div class="form-group">
+                        <label asp-for="VehicleId" class="control-label">Araç Seçiniz</label>
+                        <select asp-for="VehicleId" class="form-control" asp-items="@(new SelectList(ViewBag.Vehicles ?? new List<VehicleDetailDto>(), "Id", "DisplayName"))">
+                            <option value="">-- Araç Seçiniz --</option>
+                        </select>
+                        <span asp-validation-for="VehicleId" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-search mr-2"></i>
+                        Rapor Oluştur
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Bilgi
+                </h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Bu rapor, seçilen aracın tüm bakım kayıtlarını ve maliyetlerini göstermektedir.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success mr-2"></i>Toplam bakım sayısı</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Toplam maliyet</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Bakım geçmişi</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Maliyet analizi</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        @if (ViewBag.VehicleReport != null)
+        {
+            var report = ViewBag.VehicleReport;
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar mr-2"></i>
+                        Araç Raporu
+                    </h3>
+                    <div class="card-tools">
+                        <a href="@Url.Action("ExportReport", "Report", new { reportType = "vehicle", vehicleId = Model.VehicleId })" class="btn btn-success btn-sm">
+                            <i class="fas fa-download mr-1"></i>
+                            JSON İndir
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-box bg-info">
+                                <span class="info-box-icon"><i class="fas fa-tools"></i></span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text">Toplam Bakım</span>
+                                    <span class="info-box-number">@report.TotalMaintenanceCount</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box bg-success">
+                                <span class="info-box-icon"><i class="fas fa-money-bill-wave"></i></span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text">Toplam Maliyet</span>
+                                    <span class="info-box-number">@report.TotalCost.ToString("C")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h5>Bakım Kayıtları</h5>
+                            @if (report.MaintenanceRecords != null && report.MaintenanceRecords.Count > 0)
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Tarih</th>
+                                                <th>Açıklama</th>
+                                                <th>Maliyet</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var maintenance in report.MaintenanceRecords)
+                                            {
+                                                <tr>
+                                                    <td>@maintenance.DateTime.ToString("dd/MM/yyyy")</td>
+                                                    <td>@maintenance.Description</td>
+                                                    <td>
+                                                        <span class="badge badge-success">@maintenance.Cost.ToString("C")</span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle mr-2"></i>
+                                    Bu araç için henüz bakım kaydı bulunmamaktadır.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar mr-2"></i>
+                        Araç Raporu
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center py-4">
+                        <i class="fas fa-car fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">Rapor Görüntülemek İçin Araç Seçiniz</h5>
+                        <p class="text-muted">Sol taraftan bir araç seçerek detaylı raporu görüntüleyebilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

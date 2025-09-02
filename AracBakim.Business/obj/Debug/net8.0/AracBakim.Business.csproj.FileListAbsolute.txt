@@ -1,0 +1,17 @@
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\bin\Debug\net8.0\AracBakim.Business.deps.json
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\bin\Debug\net8.0\AracBakim.Business.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\bin\Debug\net8.0\AracBakim.Business.pdb
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\bin\Debug\net8.0\AracBakim.DataAccess.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\bin\Debug\net8.0\AracBakim.Entities.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\bin\Debug\net8.0\AracBakim.DataAccess.pdb
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\bin\Debug\net8.0\AracBakim.Entities.pdb
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBakim.Business.csproj.AssemblyReference.cache
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBakim.Business.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBakim.Business.AssemblyInfoInputs.cache
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBakim.Business.AssemblyInfo.cs
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBakim.Business.csproj.CoreCompileInputs.cache
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBaki.0F3451D4.Up2Date
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBakim.Business.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\refint\AracBakim.Business.dll
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\AracBakim.Business.pdb
+C:\Users\smyrs\source\repos\basics\AracBakim\AracBakim.Business\obj\Debug\net8.0\ref\AracBakim.Business.dll
