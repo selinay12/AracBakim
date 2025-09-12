@@ -1,0 +1,150 @@
+2025-09-08 10:39:23.1174 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 10:39:23.1290 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 10:39:23.1290 Info AutoReload Config File Monitor starting
+2025-09-08 10:39:23.1513 Info Configuration initialized.
+2025-09-08 10:53:15.4053 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 10:53:15.4211 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 10:53:15.4249 Info AutoReload Config File Monitor starting
+2025-09-08 10:53:15.4446 Info Configuration initialized.
+2025-09-08 11:02:11.0338 Info AppDomain Shutting down. LogFactory closing...
+2025-09-08 11:02:11.0478 Info AutoReload Config File Monitor stopping, since no active configuration
+2025-09-08 11:02:11.0478 Info LogFactory has been disposed.
+2025-09-08 11:02:20.5958 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 11:02:20.6114 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 11:02:20.6114 Info AutoReload Config File Monitor starting
+2025-09-08 11:02:20.6354 Info Configuration initialized.
+2025-09-08 11:28:20.8260 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 11:28:20.8423 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 11:28:20.8463 Info AutoReload Config File Monitor starting
+2025-09-08 11:28:20.8643 Info Configuration initialized.
+2025-09-08 11:30:01.2850 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 11:30:01.3002 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 11:30:01.3002 Info AutoReload Config File Monitor starting
+2025-09-08 11:30:01.3224 Info Configuration initialized.
+2025-09-08 11:31:09.0898 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 11:31:09.1045 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 11:31:09.1045 Info AutoReload Config File Monitor starting
+2025-09-08 11:31:09.1234 Info Configuration initialized.
+2025-09-08 11:32:39.4356 Info AppDomain Shutting down. LogFactory closing...
+2025-09-08 11:32:39.4469 Info AutoReload Config File Monitor stopping, since no active configuration
+2025-09-08 11:32:39.4571 Info LogFactory has been disposed.
+2025-09-08 11:32:49.2507 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 11:32:49.2683 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 11:32:49.2683 Info AutoReload Config File Monitor starting
+2025-09-08 11:32:49.2929 Info Configuration initialized.
+2025-09-08 13:42:23.0082 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 13:42:23.0216 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 13:42:23.0216 Info AutoReload Config File Monitor starting
+2025-09-08 13:42:23.0387 Info Configuration initialized.
+2025-09-08 13:44:59.4989 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 13:44:59.5164 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 13:44:59.5164 Info AutoReload Config File Monitor starting
+2025-09-08 13:44:59.5374 Info Configuration initialized.
+2025-09-08 13:46:04.1580 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 13:46:04.1904 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 13:46:04.1904 Info AutoReload Config File Monitor starting
+2025-09-08 13:46:04.2155 Info Configuration initialized.
+2025-09-08 13:46:32.0367 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 13:46:32.0525 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 13:46:32.0525 Info AutoReload Config File Monitor starting
+2025-09-08 13:46:32.0756 Info Configuration initialized.
+2025-09-08 13:47:19.8763 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 13:47:19.8945 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 13:47:19.8945 Info AutoReload Config File Monitor starting
+2025-09-08 13:47:19.9228 Info Configuration initialized.
+2025-09-08 13:47:56.4681 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 13:47:56.4847 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 13:47:56.4847 Info AutoReload Config File Monitor starting
+2025-09-08 13:47:56.5140 Info Configuration initialized.
+2025-09-08 14:44:27.2918 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 14:44:27.3071 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 14:44:27.3071 Info AutoReload Config File Monitor starting
+2025-09-08 14:44:27.3292 Info Configuration initialized.
+2025-09-08 14:44:44.7257 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 14:44:44.7487 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 14:44:44.7531 Info AutoReload Config File Monitor starting
+2025-09-08 14:44:44.7981 Info Configuration initialized.
+2025-09-08 14:45:57.9703 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 14:45:57.9860 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 14:45:57.9860 Info AutoReload Config File Monitor starting
+2025-09-08 14:45:58.0097 Info Configuration initialized.
+2025-09-08 14:53:34.7239 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 14:53:34.7591 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 14:53:34.7711 Info AutoReload Config File Monitor starting
+2025-09-08 14:53:34.7915 Info Configuration initialized.
+2025-09-08 14:54:44.8175 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 14:54:44.8405 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 14:54:44.8455 Info AutoReload Config File Monitor starting
+2025-09-08 14:54:44.8723 Info Configuration initialized.
+2025-09-08 14:59:09.5054 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 14:59:09.5244 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 14:59:09.5244 Info AutoReload Config File Monitor starting
+2025-09-08 14:59:09.5509 Info Configuration initialized.
+2025-09-08 15:02:39.5148 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 15:02:39.5270 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 15:02:39.5270 Info AutoReload Config File Monitor starting
+2025-09-08 15:02:39.5459 Info Configuration initialized.
+2025-09-08 15:11:02.6416 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 15:11:02.6593 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 15:11:02.6593 Info AutoReload Config File Monitor starting
+2025-09-08 15:11:02.6806 Info Configuration initialized.
+2025-09-08 15:28:07.0558 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 15:28:07.0732 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 15:28:07.0778 Info AutoReload Config File Monitor starting
+2025-09-08 15:28:07.1090 Info Configuration initialized.
+2025-09-08 15:42:48.9049 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-08 15:42:48.9216 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-08 15:42:48.9265 Info AutoReload Config File Monitor starting
+2025-09-08 15:42:48.9494 Info Configuration initialized.
+2025-09-09 09:05:06.9787 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-09 09:05:06.9966 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-09 09:05:07.0011 Info AutoReload Config File Monitor starting
+2025-09-09 09:05:07.0214 Info Configuration initialized.
+2025-09-09 13:28:25.8239 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-09 13:28:25.8352 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-09 13:28:25.8352 Info AutoReload Config File Monitor starting
+2025-09-09 13:28:25.8514 Info Configuration initialized.
+2025-09-09 13:43:48.3075 Info AppDomain Shutting down. LogFactory closing...
+2025-09-09 13:43:48.3148 Info AutoReload Config File Monitor stopping, since no active configuration
+2025-09-09 13:43:48.3148 Info LogFactory has been disposed.
+2025-09-10 09:46:32.3849 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-10 09:46:32.3981 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-10 09:46:32.3981 Info AutoReload Config File Monitor starting
+2025-09-10 09:46:32.4170 Info Configuration initialized.
+2025-09-10 13:35:17.3000 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-10 13:35:17.3137 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-10 13:35:17.3172 Info AutoReload Config File Monitor starting
+2025-09-10 13:35:17.3294 Info Configuration initialized.
+2025-09-10 13:42:50.8707 Info AppDomain Shutting down. LogFactory closing...
+2025-09-10 13:42:50.8885 Info AutoReload Config File Monitor stopping, since no active configuration
+2025-09-10 13:42:50.8914 Info LogFactory has been disposed.
+2025-09-10 13:43:00.7510 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-10 13:43:00.7622 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-10 13:43:00.7652 Info AutoReload Config File Monitor starting
+2025-09-10 13:43:00.7652 Info Configuration initialized.
+2025-09-10 13:45:14.4438 Info AppDomain Shutting down. LogFactory closing...
+2025-09-10 13:45:14.4556 Info AutoReload Config File Monitor stopping, since no active configuration
+2025-09-10 13:45:14.4556 Info LogFactory has been disposed.
+2025-09-10 14:24:46.8352 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-10 14:24:46.8525 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-10 14:24:46.8525 Info AutoReload Config File Monitor starting
+2025-09-10 14:24:46.8762 Info Configuration initialized.
+2025-09-10 14:34:13.8405 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-10 14:34:13.8566 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-10 14:34:13.8612 Info AutoReload Config File Monitor starting
+2025-09-10 14:34:13.8816 Info Configuration initialized.
+2025-09-11 10:23:46.1002 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-11 10:23:46.1250 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-11 10:23:46.1250 Info AutoReload Config File Monitor starting
+2025-09-11 10:23:46.1511 Info Configuration initialized.
+2025-09-11 10:25:14.2184 Info AppDomain Shutting down. LogFactory closing...
+2025-09-11 10:25:14.2184 Info AutoReload Config File Monitor stopping, since no active configuration
+2025-09-11 10:25:14.2469 Info LogFactory has been disposed.
+2025-09-11 13:49:31.3401 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-11 13:49:31.3542 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-11 13:49:31.3542 Info AutoReload Config File Monitor starting
+2025-09-11 13:49:31.3744 Info Configuration initialized.
+2025-09-12 15:30:26.1818 Info Registered target NLog.Targets.FileTarget(Name=logfile)
+2025-09-12 15:30:26.2013 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.0.3.4402. Product version: 6.0.3+e276e1969a52b8ecc5cc84c1670a516efea0cb19. GlobalAssemblyCache: False
+2025-09-12 15:30:26.2013 Info AutoReload Config File Monitor starting
+2025-09-12 15:30:26.2382 Info Configuration initialized.

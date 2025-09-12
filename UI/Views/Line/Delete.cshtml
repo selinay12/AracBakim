@@ -1,0 +1,101 @@
+@model AracBakim.Entities.DTOs.LineDto
+
+@{
+    ViewData["Title"] = "Hat Sil";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Hat Silme Onayı</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Dikkat!</strong> Bu işlem geri alınamaz. Aşağıdaki hat silinecektir:
+                        </div>
+
+                        <dl class="row">
+                            <dt class="col-sm-3">ID:</dt>
+                            <dd class="col-sm-9">@Model.Id</dd>
+
+                            <dt class="col-sm-3">Hat ID:</dt>
+                            <dd class="col-sm-9">
+                                <span class="badge badge-primary">@Model.LineId</span>
+                            </dd>
+
+                            <dt class="col-sm-3">Görüntüleme Adı:</dt>
+                            <dd class="col-sm-9">@Model.DisplayName</dd>
+
+                            <dt class="col-sm-3">Araç Sayısı:</dt>
+                            <dd class="col-sm-9">
+                                <span class="badge badge-info">@Model.VehicleCount</span>
+                            </dd>
+
+                            <dt class="col-sm-3">Toplam Bakım Maliyeti:</dt>
+                            <dd class="col-sm-9">
+                                <span class="badge badge-success">@Model.TotalMaintenanceCost.ToString("C")</span>
+                            </dd>
+
+                            <dt class="col-sm-3">Toplam Bakım Sayısı:</dt>
+                            <dd class="col-sm-9">
+                                <span class="badge badge-warning">@Model.TotalMaintenanceCount</span>
+                            </dd>
+                        </dl>
+
+                        @if (Model.VehicleCount > 0)
+                        {
+                            <div class="alert alert-danger">
+                                <i class="fas fa-ban"></i>
+                                <strong>Bu hatta ait @Model.VehicleCount adet araç bulunmaktadır.</strong>
+                                <br />
+                                Bu hatı silmek için önce araçları başka bir hata taşımanız gerekmektedir.
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer">
+                        @if (Model.VehicleCount > 0)
+                        {
+                            <button type="button" class="btn btn-danger" disabled>
+                                <i class="fas fa-trash"></i> Sil (Araçlar Mevcut)
+                            </button>
+                        }
+                        else
+                        {
+                            <form asp-action="Delete" method="post" style="display: inline;">
+                                <input asp-for="Id" type="hidden" />
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Bu hatı silmek istediğinizden emin misiniz?')">
+                                    <i class="fas fa-trash"></i> Evet, Sil
+                                </button>
+                            </form>
+                        }
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> İptal
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Uyarı</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Bu işlem geri alınamaz!
+                        </p>
+                        <p class="text-muted">
+                            <i class="fas fa-info-circle"></i>
+                            Eğer bu hatta ait araçlar varsa, önce araçları başka bir hata taşımanız gerekmektedir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

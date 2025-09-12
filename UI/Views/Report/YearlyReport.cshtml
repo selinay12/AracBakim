@@ -130,10 +130,10 @@
                                             {
                                                 <tr>
                                                     <td>
-                                                        <span class="badge badge-primary">@vehicle.DoorNo</span>
+                                                        <span class="badge badge-primary">@vehicle.VehicleDoorNo</span>
                                                     </td>
                                                     <td>
-                                                        <span class="badge badge-info">@vehicle.NumberPlate</span>
+                                                        <span class="badge badge-info">@vehicle.VehicleNumberPlate</span>
                                                     </td>
                                                     <td>
                                                         <span class="badge badge-secondary">@vehicle.MaintenanceCount</span>
@@ -149,6 +149,7 @@
                                         </tbody>
                                     </table>
                                 </div>
+
                             }
                             else
                             {
@@ -165,32 +166,10 @@
                         <div class="row mt-3">
                             <div class="col-12">
                                 <h5>Aylık Maliyet Dağılımı</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-striped">
-                                        <thead>
-                                            <tr>
-                                                <th>Ay</th>
-                                                <th>Bakım Sayısı</th>
-                                                <th>Toplam Maliyet</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach (var month in report.MonthlyCosts)
-                                            {
-                                                <tr>
-                                                    <td>
-                                                        <span class="badge badge-info">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(month.Month)</span>
-                                                    </td>
-                                                    <td>
-                                                        <span class="badge badge-secondary">@month.MaintenanceCount</span>
-                                                    </td>
-                                                    <td>
-                                                        <span class="badge badge-success">@month.TotalCost.ToString("C")</span>
-                                                    </td>
-                                                </tr>
-                                            }
-                                        </tbody>
-                                    </table>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <canvas id="yearlyMonthlyChart" width="400" height="200"></canvas>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -221,4 +200,83 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            @if (ViewBag.YearlyReport?.MonthlyCosts?.Count > 0)
+            {
+                <text>loadYearlyMonthlyChart(@ViewBag.SelectedYear);</text>
+            }
+        });
+
+        function loadYearlyMonthlyChart(year) {
+            if (!year) return;
+
+            $.get('/Report/GetMonthlyChartData', { year: year })
+                .done(function(data) {
+                    if (data.error) {
+                        console.error('Grafik verisi yüklenirken hata:', data.error);
+                        return;
+                    }
+                    createYearlyMonthlyChart('yearlyMonthlyChart', data, '@ViewBag.SelectedYear Yılı Aylık Bakım Maliyetleri');
+                })
+                .fail(function() {
+                    console.error('Grafik verisi yüklenemedi');
+                });
+        }
+
+        function createYearlyMonthlyChart(canvasId, data, title) {
+            var ctx = document.getElementById(canvasId).getContext('2d');
+            var colors = [
+                'rgba(40, 167, 69, 0.8)', 'rgba(220, 53, 69, 0.8)', 'rgba(255, 193, 7, 0.8)',
+                'rgba(0, 123, 255, 0.8)', 'rgba(108, 117, 125, 0.8)', 'rgba(23, 162, 184, 0.8)',
+                'rgba(102, 16, 242, 0.8)', 'rgba(253, 126, 20, 0.8)', 'rgba(32, 201, 151, 0.8)',
+                'rgba(233, 84, 32, 0.8)', 'rgba(111, 66, 193, 0.8)', 'rgba(214, 51, 132, 0.8)'
+            ];
+            var borderColors = colors.map(color => color.replace('0.8', '1'));
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Aylık Maliyet (₺)',
+                        data: data.data,
+                        backgroundColor: colors,
+                        borderColor: borderColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: title },
+                        legend: { display: true, position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Maliyet: ' + new Intl.NumberFormat('tr-TR', {
+                                        style: 'currency', currency: 'TRY'
+                                    }).format(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return new Intl.NumberFormat('tr-TR', {
+                                        style: 'currency', currency: 'TRY', minimumFractionDigits: 0
+                                    }).format(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
 }

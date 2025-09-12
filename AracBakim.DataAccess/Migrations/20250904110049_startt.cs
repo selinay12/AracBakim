@@ -5,12 +5,23 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace AracBakim.DataAccess.Migrations
 {
-    /// <inheritdoc />
-    public partial class start : Migration
+    public partial class startt : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "Lines",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    LineId = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Lines", x => x.Id);
+                });
+
             migrationBuilder.CreateTable(
                 name: "Vehicles",
                 columns: table => new
@@ -18,12 +29,18 @@ namespace AracBakim.DataAccess.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     DoorNo = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
-                    LineId = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    LineId = table.Column<int>(type: "int", nullable: false),
                     NumberPlate = table.Column<string>(type: "nvarchar(15)", maxLength: 15, nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Vehicles", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Vehicles_Lines_LineId",
+                        column: x => x.LineId,
+                        principalTable: "Lines",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -49,6 +66,12 @@ namespace AracBakim.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_Lines_LineId",
+                table: "Lines",
+                column: "LineId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_MaintenanceTrackings_VehicleId",
                 table: "MaintenanceTrackings",
                 column: "VehicleId");
@@ -60,13 +83,17 @@ namespace AracBakim.DataAccess.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_Vehicles_LineId",
+                table: "Vehicles",
+                column: "LineId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Vehicles_NumberPlate",
                 table: "Vehicles",
                 column: "NumberPlate",
                 unique: true);
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
@@ -74,6 +101,9 @@ namespace AracBakim.DataAccess.Migrations
 
             migrationBuilder.DropTable(
                 name: "Vehicles");
+
+            migrationBuilder.DropTable(
+                name: "Lines");
         }
     }
 }

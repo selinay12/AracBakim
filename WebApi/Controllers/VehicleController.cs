@@ -1,17 +1,17 @@
 ﻿using AracBakim.Business.Concrets;
 using AracBakim.Business.Interfaces;
-
+using AracBakim.Entities.DTOs;
+using AracBakim.Entities.Entity;
+using AracBakim.Entities.Wrapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.Models;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AracBakim.Entities.DTOs;
-using Microsoft.Extensions.Logging;
-
-using AracBakim.Entities.Entity;
 using System.Threading.Tasks;
+using WebApi.Data;
+using WebApi.Models;
 
 namespace WebApi.Controllers
 {
@@ -20,11 +20,14 @@ namespace WebApi.Controllers
     [ApiController]
     public class VehicleController : ControllerBase
     {
+        private readonly ApplicationDbContext _db;
+
         private readonly IServiceManager _serviceManager;
         private readonly ILogger<VehicleController> _logger;
 
-        public VehicleController(IServiceManager serviceManager, ILogger<VehicleController> logger)
+        public VehicleController(IServiceManager serviceManager, ILogger<VehicleController> logger, ApplicationDbContext db )
         {
+            _db=db;
             _serviceManager=serviceManager;
             _logger = logger;
         }
@@ -108,7 +111,7 @@ namespace WebApi.Controllers
                     });
                 }
 
-                return Ok(new ApiResponse<VehicleDto>
+                return Ok(new ApiResponse<Vehicle>
                 {
                     Success = true,
                     Message = "Araç başarıyla getirildi.",
@@ -188,46 +191,103 @@ namespace WebApi.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public IActionResult UpdateVehicle([FromRoute(Name ="id")]  int id, [FromBody] VehicleDto vehicleDto)
+        public IActionResult UpdateVehicle([FromRoute(Name ="id")]  int id, [FromBody]  UpdateVehicleRequest req )
         {
-                        if (id != vehicleDto.Id)
-            {
-                return BadRequest(new ApiResponse<object>
-                {
-                    Success = false,
-                        Message = "URL'deki ID ile gönderilen veri ID'si eşleşmiyor.",
-                        Data = null
-                });
-            }
+           
+            if (req is null || req.Vehicle is null || req.User is null)
+                return BadRequest(new ApiResponse<object> { Success=false, Message="Geçersiz istek.", Data=null });
+
+            if (id != req.Vehicle.Id)
+                return BadRequest(new ApiResponse<object> { Success=false, Message="URL'deki ID ile gönderilen veri ID'si eşleşmiyor.", Data=null });
+
+            // Güvenlik: Body'den gelen AppUser'ı aynen kullanma; sadece Id'yi al ve DB'den çek
+            var userFromDb = _db.Users.Find(req.User.Id); // ApplicationDbContext : IdentityDbContext<AppUser, ..., Guid>
+            if (userFromDb is null)
+                return Unauthorized(new ApiResponse<object> { Success=false, Message="Kullanıcı bulunamadı.", Data=null });
 
             try
             {
-                _serviceManager.vehicleService.UpdateWithDto(vehicleDto);
-                return Ok(new ApiResponse<object>
-                {
-                    Success = true,
-                    Message = "Araç başarıyla güncellendi.",
-                    Data = null
-                });
+                _serviceManager.vehicleService.UpdateWithDto(req.Vehicle, userFromDb); // <-- AppUser'ı servise gönder
+                return Ok(new ApiResponse<object> { Success=true, Message="Araç başarıyla güncellendi.", Data=null });
             }
-            catch (Exception)
+            catch (KeyNotFoundException ex)
             {
-                return BadRequest(new ApiResponse<object>
-                {
-                    Success = false,
-                    Message = "Araç güncellenirken hata oluştu.",
-                    Data = null
-                });
+                return NotFound(new ApiResponse<object> { Success=false, Message=ex.Message, Data=null });
             }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new ApiResponse<object> { Success=false, Message=ex.Message, Data=null });
+            }
+            catch
+            {
+                return BadRequest(new ApiResponse<object> { Success=false, Message="Araç güncellenirken beklenmeyen bir hata oluştu.", Data=null });
+            }
+
         }
 
         [HttpDelete("{id:int}")]
-        public IActionResult DeleteVehicle([FromRoute(Name ="id")] int id)
+        public IActionResult DeleteVehicle([FromRoute(Name ="id")] int id,[FromBody] AppUser user)
         {
+            //try
+            //{
+            //    var vehicleDto = _serviceManager.vehicleService.GetByIdWithDto(id);
+            //    _serviceManager.vehicleService.DeleteWithDto(vehicleDto,user);
+
+            //    return Ok(new ApiResponse<object>
+            //    {
+            //        Success = true,
+            //        Message = "Araç başarıyla silindi.",
+            //        Data = null
+            //    });
+            //}
+            //catch (ArgumentException)
+            //{
+            //    return BadRequest(new ApiResponse<object>
+            //    {
+            //        Success = false,
+            //        Message = "Araç silinirken hata oluştu.",
+            //        Data = null
+            //    });
+            //}
+            // 0) Basit doğrulama
+            if (user is null || user.Id == Guid.Empty)
+            {
+                return BadRequest(new ApiResponse<object>
+                {
+                    Success = false,
+                    Message = "Geçersiz kullanıcı.",
+                    Data = null
+                });
+            }
+
             try
             {
+                // 1) Kullanıcıyı DB’den doğrula
+                var userFromDb = _db.Users.Find(user.Id); // ApplicationDbContext: IdentityDbContext<AppUser, ..., Guid>
+                if (userFromDb is null)
+                {
+                    return Unauthorized(new ApiResponse<object>
+                    {
+                        Success = false,
+                        Message = "Kullanıcı bulunamadı.",
+                        Data = null
+                    });
+                }
+
+                // 2) Araç var mı kontrol et
                 var vehicleDto = _serviceManager.vehicleService.GetByIdWithDto(id);
-                _serviceManager.vehicleService.DeleteWithDto(vehicleDto);
+                if (vehicleDto == null)
+                {
+                    return NotFound(new ApiResponse<object>
+                    {
+                        Success = false,
+                        Message = "Araç bulunamadı.",
+                        Data = null
+                    });
+                }
+
+                // 3) Sil
+                _serviceManager.vehicleService.DeleteWithDto(vehicleDto, userFromDb);
 
                 return Ok(new ApiResponse<object>
                 {
@@ -236,15 +296,37 @@ namespace WebApi.Controllers
                     Data = null
                 });
             }
-            catch (ArgumentException)
+            catch (InvalidOperationException ex)
             {
-                return BadRequest(new ApiResponse<object>
+                // İş kuralı/bağımlılık çatışmaları (örn. bağlı kayıtlar) için 409
+                return Conflict(new ApiResponse<object>
                 {
                     Success = false,
-                    Message = "Araç silinirken hata oluştu.",
+                    Message = ex.Message,
                     Data = null
                 });
             }
+            catch (ArgumentException ex)
+            {
+                // Geçersiz istek/veri
+                return BadRequest(new ApiResponse<object>
+                {
+                    Success = false,
+                    Message = ex.Message,
+                    Data = null
+                });
+            }
+            catch (Exception)
+            {
+                // Beklenmeyen hata
+                return StatusCode(500, new ApiResponse<object>
+                {
+                    Success = false,
+                    Message = "Araç silinirken bir hata oluştu.",
+                    Data = null
+                });
+            }
+
         }
     }
 }

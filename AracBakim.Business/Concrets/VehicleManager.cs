@@ -18,13 +18,14 @@ namespace AracBakim.Business.Concrets
 
         private readonly IRepositoryManager _manager;
         private readonly IMapper _mapper;
-        private readonly ILogger<VehicleManager> _logger;
+        private readonly IloggerService _logger;
 
-        public VehicleManager(IRepositoryManager manager, IMapper mapper, ILogger<VehicleManager> logger)
+        public VehicleManager(IRepositoryManager manager, IMapper mapper, IloggerService logger)
         {
             _manager=manager;
             _mapper=mapper;
-            _logger = logger;
+            _logger=logger;
+
         }
 
         public void CreateWithDto(VehicleDto vehicleDto)
@@ -52,7 +53,7 @@ namespace AracBakim.Business.Concrets
 
         }
 
-        public void DeleteWithDto(VehicleDto vehicleDto)
+        public void DeleteWithDto(VehicleDto vehicleDto,AppUser user)
         {
             if (vehicleDto == null)
                 throw new ArgumentNullException(nameof(vehicleDto), "Silinecek araç bilgisi boş olamaz.");
@@ -74,9 +75,13 @@ namespace AracBakim.Business.Concrets
                 var vehicle = _mapper.Map<Vehicle>(vehicleDto);
                 _manager.VehicleRepository.Delete(vehicle);
                 _manager.Save();
+                _logger.LogDelete(vehicle,user);
+
             }
             catch (Exception ex)
             {
+                _logger.LogError("Araç kaydı silinirken hata oluştu.", ex);
+
                 throw new InvalidOperationException("Araç kaydı silinirken bir hata oluştu.", ex);
             }
 
@@ -108,7 +113,6 @@ namespace AracBakim.Business.Concrets
 
             try
             {
-                // BUG FİX: MaintenanceRepository yerine VehicleRepository kullanılmalı
                 var vehicle = _manager.VehicleRepository
                     .FindByCondition(v => v.Id == id, false)
                     .FirstOrDefault();
@@ -124,7 +128,7 @@ namespace AracBakim.Business.Concrets
             }
         }
 
-        public void UpdateWithDto(VehicleDto vehicleDto)
+        public void UpdateWithDto(VehicleDto vehicleDto, AppUser user)
         {
 
             if (vehicleDto == null)
@@ -154,9 +158,13 @@ namespace AracBakim.Business.Concrets
                 vehicle.NumberPlate = vehicle.NumberPlate.ToUpper(); 
                 _manager.VehicleRepository.Update(vehicle);
                 _manager.Save();
+                _logger.LogUpdate(existingVehicle, vehicle,user);
+
             }
             catch (Exception ex)
             {
+                _logger.LogError("Araç kaydı güncellenirken hata oluştu.", ex);
+
                 throw new InvalidOperationException("Araç kaydı güncellenirken bir hata oluştu.", ex);
             }
 
@@ -167,9 +175,9 @@ namespace AracBakim.Business.Concrets
             await Task.Run(() => CreateWithDto(vehicleDto));
         }
 
-        public async Task UpdateAsync(VehicleDto vehicleDto)
+        public async Task UpdateAsync(VehicleDto vehicleDto,AppUser user)
         {
-            await Task.Run(() => UpdateWithDto(vehicleDto));
+            await Task.Run(() => UpdateWithDto(vehicleDto,user));
         }
 
         public async Task<IEnumerable<Vehicle>> GetAllAsync()
@@ -235,20 +243,18 @@ namespace AracBakim.Business.Concrets
         {
             try
             {
-                _logger.LogInformation("FindAllWithDetails metodu başladı");
                 
-                // Tüm araçları tek seferde al
                 var vehicles = _manager.VehicleRepository.FindAll(track).ToList();
                 
-                _logger.LogInformation($"Found {vehicles.Count} vehicles in repository");
                 
                 if (vehicles == null || !vehicles.Any())
                     return Enumerable.Empty<VehicleDetailDto>().AsQueryable();
 
-                // Tüm maintenance kayıtlarını tek seferde al
                 var allMaintenanceRecords = _manager.MaintenanceRepository.FindAll(false).ToList();
                 
-                // Vehicle ID'ye göre maintenance kayıtlarını grupla
+                var allLines = _manager.LineRepository.FindAll(false).ToList();
+                var lineDictionary = allLines.ToDictionary(l => l.Id, l => l.LineId);
+                
                 var maintenanceGroups = allMaintenanceRecords
                     .GroupBy(m => m.VehicleId)
                     .ToDictionary(g => g.Key, g => g.ToList());
@@ -258,6 +264,7 @@ namespace AracBakim.Business.Concrets
                     Id = v.Id,
                     DoorNo = v.DoorNo,
                     LineId = v.LineId,
+                    LineName = lineDictionary.ContainsKey(v.LineId) ? lineDictionary[v.LineId] : "Bilinmeyen Hat",
                     NumberPlate = v.NumberPlate,
                     TotalMaintenanceCost = maintenanceGroups.ContainsKey(v.Id) 
                         ? maintenanceGroups[v.Id].Sum(m => m.Cost) 
@@ -271,13 +278,11 @@ namespace AracBakim.Business.Concrets
                 });
 
                 var result = vehicleDetails.AsQueryable();
-                _logger.LogInformation($"Returning {result.Count()} vehicle details");
                 
                 return result;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error in FindAllWithDetails");
                 throw new InvalidOperationException("Araç detayları listelenirken bir hata oluştu.", ex);
             }
         }
@@ -296,7 +301,10 @@ namespace AracBakim.Business.Concrets
                 if (vehicle == null)
                     throw new InvalidOperationException($"ID'si {id} olan araç bulunamadı.");
 
-                // Sadece bu araç için maintenance kayıtlarını al
+                var line = _manager.LineRepository
+                    .FindByCondition(l => l.Id == vehicle.LineId, false)
+                    .FirstOrDefault();
+
                 var maintenanceRecords = _manager.MaintenanceRepository
                     .FindByCondition(m => m.VehicleId == vehicle.Id, false)
                     .ToList();
@@ -306,6 +314,7 @@ namespace AracBakim.Business.Concrets
                     Id = vehicle.Id,
                     DoorNo = vehicle.DoorNo,
                     LineId = vehicle.LineId,
+                    LineName = line?.LineId ?? "Bilinmeyen Hat",
                     NumberPlate = vehicle.NumberPlate,
                     TotalMaintenanceCost = maintenanceRecords.Sum(m => m.Cost),
                     LastMaintenanceDate = maintenanceRecords

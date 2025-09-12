@@ -24,7 +24,7 @@
                     <thead>
                         <tr>
                             <th>Kapı No</th>
-                            <th>Hat ID</th>
+                            <th>Hat</th>
                             <th>Plaka</th>
                             <th>Toplam Bakım</th>
                             <th>Toplam Maliyet</th>
@@ -37,7 +37,9 @@
                         {
                             <tr>
                                 <td>@item.DoorNo</td>
-                                <td>@item.LineId</td>
+                                <td>
+                                    <span class="badge badge-primary">@item.LineName</span>
+                                </td>
                                 <td>
                                     <span class="badge badge-info">@item.NumberPlate</span>
                                 </td>

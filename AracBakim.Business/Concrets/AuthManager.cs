@@ -16,19 +16,18 @@ namespace AracBakim.Business.Concrets
         private readonly UserManager<AppUser> _userManager;
         private readonly IConfiguration _configuration;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly IloggerService _logger;
 
-        public AuthManager(UserManager<AppUser> userManager, IConfiguration configuration, SignInManager<AppUser> signInManager)
-        {
-            _userManager = userManager;
-            _configuration = configuration;
-            _signInManager = signInManager;
-        }
 
-        public AuthManager(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IConfiguration configuration)
+
+       
+        public AuthManager(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IConfiguration configuration,IloggerService logger)
         {
             _userManager=userManager;
             _signInManager=signInManager;
             _configuration=configuration;
+            _logger = logger;
+
         }
 
         public async Task<AuthResponseDto> LoginAsync(LoginDto loginDto)
@@ -49,6 +48,8 @@ namespace AracBakim.Business.Concrets
                 var result = await _signInManager.CheckPasswordSignInAsync(user, loginDto.Password, false);
                 if (!result.Succeeded)
                 {
+                    _logger.LogWarning($"Giriş başarısız: {loginDto.Email}");
+
                     return new AuthResponseDto
                     {
                         IsSuccess = false,
@@ -57,7 +58,8 @@ namespace AracBakim.Business.Concrets
                     };
                 }
 
-                // Update last login date
+                _logger.LogInfo($"Kullanıcı giriş yaptı: {user.Email}");
+
                 user.LastLoginDate = DateTime.UtcNow;
                 await _userManager.UpdateAsync(user);
 
@@ -169,7 +171,8 @@ namespace AracBakim.Business.Concrets
             try
             {
                 await _signInManager.SignOutAsync();
-                
+
+
                 return new AuthResponseDto
                 {
                     IsSuccess = true,
@@ -191,8 +194,6 @@ namespace AracBakim.Business.Concrets
         {
             try
             {
-                // In a real application, you would validate the refresh token
-                // and generate a new JWT token. For now, we'll return an error.
                 return Task.FromResult(new AuthResponseDto
                 {
                     IsSuccess = false,

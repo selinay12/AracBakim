@@ -17,11 +17,15 @@ namespace AracBakim.Business.Concrets
     {
         private readonly IRepositoryManager _manager;
         private readonly IMapper _mapper;
+        private readonly IloggerService _logger;
 
-        public MaintenanceManager(IRepositoryManager manager, IMapper mapper)
+
+        public MaintenanceManager(IRepositoryManager manager, IMapper mapper,IloggerService logger)
         {
             _manager=manager;
             _mapper=mapper;
+            _logger = logger;
+
         }
 
         public void CreateWithDto(MaintenanceDto maintenanceDto)
@@ -45,7 +49,6 @@ namespace AracBakim.Business.Concrets
 
             try
             {
-                // Sadece gerekli alanları içeren yeni bir MaintenanceTracking oluştur
                 var maintenance = new MaintenanceTracking
                 {
                     DateTime = maintenanceDto.DateTime,
@@ -65,7 +68,7 @@ namespace AracBakim.Business.Concrets
 
 
 
-        public void DeleteWithDto(MaintenanceDto maintenanceDto)
+        public void DeleteWithDto(MaintenanceDto maintenanceDto,AppUser user)
         {
             if (maintenanceDto == null)
                 throw new ArgumentNullException(nameof(maintenanceDto), "Silinecek bakım bilgisi boş olamaz.");
@@ -84,9 +87,14 @@ namespace AracBakim.Business.Concrets
             {
                 _manager.MaintenanceRepository.Delete(exist);
                 _manager.Save();
+                _logger.LogDelete(exist,user);
+
+
             }
             catch (Exception ex)
             {
+                _logger.LogError("Bakım kaydı silinirken hata oluştu.", ex);
+
                 throw new InvalidOperationException("Bakım kaydı silinirken bir hata oluştu.", ex);
             }
            
@@ -101,7 +109,6 @@ namespace AracBakim.Business.Concrets
                 if (maintenances == null || !maintenances.Any())
                     return Enumerable.Empty<MaintenanceDto>().AsQueryable();
 
-                // Tüm araçları tek seferde al
                 var allVehicles = _manager.VehicleRepository.FindAll(false).ToList();
                 var vehicleDict = allVehicles.ToDictionary(v => v.Id, v => v);
 
@@ -137,21 +144,15 @@ namespace AracBakim.Business.Concrets
                 if (maintenances == null || !maintenances.Any())
                     return Enumerable.Empty<MaintenanceWithVehicleDto>().AsQueryable();
 
-                // Debug için log ekleyelim
-                Console.WriteLine($"Found {maintenances.Count} maintenance records");
-                
-                // Tüm araçları tek seferde al
+             
                 var allVehicles = _manager.VehicleRepository.FindAll(false).ToList();
                 var vehicleDict = allVehicles.ToDictionary(v => v.Id, v => v);
                 
-                Console.WriteLine($"Found {allVehicles.Count} vehicles");
                 
                 var result = maintenances.Select(m => 
                 {
                     var vehicle = vehicleDict.ContainsKey(m.VehicleId) ? vehicleDict[m.VehicleId] : null;
-                    
-                    // Debug için log ekleyelim
-                    Console.WriteLine($"Maintenance ID: {m.Id}, VehicleId: {m.VehicleId}, Vehicle: {(vehicle != null ? $"{vehicle.NumberPlate} - {vehicle.DoorNo}" : "NOT FOUND")}");
+                  
                     
                     return new MaintenanceWithVehicleDto
                     {
@@ -162,7 +163,7 @@ namespace AracBakim.Business.Concrets
                         VehicleId = m.VehicleId,
                         VehicleNumberPlate = vehicle?.NumberPlate ?? "Araç Bulunamadı",
                         VehicleDoorNo = vehicle?.DoorNo ?? "N/A",
-                        VehicleLineId = vehicle?.LineId ?? "N/A"
+                        VehicleLineId = vehicle?.LineId ?? 0
                     };
                 });
 
@@ -188,7 +189,6 @@ namespace AracBakim.Business.Concrets
                 if (maintenance == null)
                     throw new InvalidOperationException($"ID'si {id} olan bakım kaydı bulunamadı.");
 
-                // Araç bilgisini al
                 var vehicle = _manager.VehicleRepository
                     .FindByCondition(v => v.Id == maintenance.VehicleId, false)
                     .FirstOrDefault();
@@ -202,7 +202,7 @@ namespace AracBakim.Business.Concrets
                     VehicleId = maintenance.VehicleId,
                     VehicleNumberPlate = vehicle?.NumberPlate ?? "Araç Bulunamadı",
                     VehicleDoorNo = vehicle?.DoorNo ?? "N/A",
-                    VehicleLineId = vehicle?.LineId ?? "N/A"
+                    VehicleLineId = vehicle?.LineId ?? 0
                 };
             }
             catch (Exception ex) when (!(ex is InvalidOperationException))
@@ -253,7 +253,6 @@ namespace AracBakim.Business.Concrets
 
                 var maintenanceDto = _mapper.Map<MaintenanceDto>(maintenance);
 
-                // Araç bilgilerini al
                 var vehicle = _manager.VehicleRepository
                     .FindByCondition(v => v.Id == maintenance.VehicleId, false)
                     .FirstOrDefault();
@@ -264,7 +263,6 @@ namespace AracBakim.Business.Concrets
                     maintenanceDto.VehicleDoorNo = vehicle.DoorNo;
                     maintenanceDto.VehicleLineId = vehicle.LineId;
 
-                    // İstatistik verilerini hesapla
                     var vehicleMaintenances = _manager.MaintenanceRepository
                         .FindByCondition(m => m.VehicleId == maintenance.VehicleId, false)
                         .ToList();
@@ -273,7 +271,7 @@ namespace AracBakim.Business.Concrets
                     maintenanceDto.TotalMaintenanceCost = vehicleMaintenances.Sum(m => m.Cost);
                     
                     var lastMaintenance = vehicleMaintenances
-                        .Where(m => m.Id != maintenance.Id) // Mevcut kayıt hariç
+                        .Where(m => m.Id != maintenance.Id) 
                         .OrderByDescending(m => m.DateTime)
                         .FirstOrDefault();
                     
@@ -378,243 +376,7 @@ namespace AracBakim.Business.Concrets
                 throw new InvalidOperationException("Yıllık maliyetler hesaplanırken bir hata oluştu.", ex);
             }
         }
-
-        // Async metodlar
-        public async Task<IEnumerable<MaintenanceTracking>> GetAllAsync()
-        {
-            try
-            {
-                var maintenances = _manager.MaintenanceRepository.FindAll(false);
-                return await Task.FromResult(maintenances.ToList());
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Bakım kayıtları alınırken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task<MaintenanceTracking> GetByIdAsync(int id)
-        {
-            if (id <= 0)
-                throw new ArgumentException("Geçerli bir ID belirtilmelidir.", nameof(id));
-
-            try
-            {
-                var maintenance = _manager.MaintenanceRepository
-                    .FindByCondition(m => m.Id == id, false)
-                    .FirstOrDefault();
-
-                if (maintenance == null)
-                    throw new InvalidOperationException($"ID'si {id} olan bakım kaydı bulunamadı.");
-
-                return await Task.FromResult(maintenance);
-            }
-            catch (Exception ex) when (!(ex is InvalidOperationException))
-            {
-                throw new InvalidOperationException("Bakım kaydı alınırken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task<IEnumerable<MaintenanceTracking>> GetByVehicleIdAsync(int vehicleId)
-        {
-            if (vehicleId <= 0)
-                throw new ArgumentException("Geçerli bir araç ID'si belirtilmelidir.", nameof(vehicleId));
-
-            var vehicleExists = _manager.VehicleRepository
-                .FindByCondition(v => v.Id == vehicleId, false)
-                .Any();
-
-            if (!vehicleExists)
-                throw new InvalidOperationException($"ID'si {vehicleId} olan araç bulunamadı.");
-
-            try
-            {
-                var maintenances = _manager.MaintenanceRepository.GetByVehicle(vehicleId, false);
-                return await Task.FromResult(maintenances.ToList());
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Araç bakım kayıtları alınırken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task AddAsync(MaintenanceTracking maintenance)
-        {
-            if (maintenance == null)
-                throw new ArgumentNullException(nameof(maintenance), "Bakım bilgisi boş olamaz.");
-
-            if (maintenance.Cost < 0)
-                throw new ArgumentException("Bakım maliyeti negatif olamaz.", nameof(maintenance.Cost));
-
-            if (maintenance.DateTime > DateTime.Now)
-                throw new ArgumentException("Bakım tarihi gelecek bir tarih olamaz.", nameof(maintenance.DateTime));
-
-            if (maintenance.VehicleId <= 0)
-                throw new ArgumentException("Geçerli bir araç ID'si belirtilmelidir.", nameof(maintenance.VehicleId));
-
-            var vehicleExists = _manager.VehicleRepository
-                .FindByCondition(v => v.Id == maintenance.VehicleId, false)
-                .Any();
-
-            if (!vehicleExists)
-                throw new InvalidOperationException($"ID'si {maintenance.VehicleId} olan araç bulunamadı.");
-
-            try
-            {
-                _manager.MaintenanceRepository.Create(maintenance);
-                await Task.Run(() => _manager.Save());
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Bakım kaydı oluşturulurken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task UpdateAsync(MaintenanceTracking maintenance)
-        {
-            if (maintenance == null)
-                throw new ArgumentNullException(nameof(maintenance), "Güncellenecek bakım bilgisi boş olamaz.");
-
-            if (maintenance.Id <= 0)
-                throw new ArgumentException("Geçerli bir bakım ID'si belirtilmelidir.", nameof(maintenance.Id));
-
-            if (maintenance.Cost < 0)
-                throw new ArgumentException("Bakım maliyeti negatif olamaz.", nameof(maintenance.Cost));
-
-            if (maintenance.DateTime > DateTime.Now)
-                throw new ArgumentException("Bakım tarihi gelecek bir tarih olamaz.", nameof(maintenance.DateTime));
-
-            if (maintenance.VehicleId <= 0)
-                throw new ArgumentException("Geçerli bir araç ID'si belirtilmelidir.", nameof(maintenance.VehicleId));
-
-            var vehicleExists = _manager.VehicleRepository
-                .FindByCondition(v => v.Id == maintenance.VehicleId, false)
-                .Any();
-
-            if (!vehicleExists)
-                throw new InvalidOperationException($"ID'si {maintenance.VehicleId} olan araç bulunamadı.");
-
-            try
-            {
-                _manager.MaintenanceRepository.Update(maintenance);
-                await Task.Run(() => _manager.Save());
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Bakım kaydı güncellenirken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task DeleteAsync(int id)
-        {
-            if (id <= 0)
-                throw new ArgumentException("Geçerli bir bakım ID'si belirtilmelidir.", nameof(id));
-
-            var maintenance = _manager.MaintenanceRepository
-                .FindByCondition(m => m.Id == id, false)
-                .FirstOrDefault();
-
-            if (maintenance == null)
-                throw new InvalidOperationException($"ID'si {id} olan bakım kaydı bulunamadı.");
-
-            try
-            {
-                _manager.MaintenanceRepository.Delete(maintenance);
-                await Task.Run(() => _manager.Save());
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Bakım kaydı silinirken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task<decimal> GetTotalMaintenanceCostAsync(int vehicleId)
-        {
-            if (vehicleId <= 0)
-                throw new ArgumentException("Geçerli bir araç ID'si belirtilmelidir.", nameof(vehicleId));
-
-            var vehicleExists = _manager.VehicleRepository
-                .FindByCondition(v => v.Id == vehicleId, false)
-                .Any();
-
-            if (!vehicleExists)
-                throw new InvalidOperationException($"ID'si {vehicleId} olan araç bulunamadı.");
-
-            try
-            {
-                var totalCost = _manager.MaintenanceRepository.GetTotalCostByVehicle(vehicleId);
-                return await Task.FromResult(totalCost >= 0 ? totalCost : 0);
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Toplam maliyet hesaplanırken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task<int> GetTotalMaintenanceCountAsync(int vehicleId)
-        {
-            if (vehicleId <= 0)
-                throw new ArgumentException("Geçerli bir araç ID'si belirtilmelidir.", nameof(vehicleId));
-
-            var vehicleExists = _manager.VehicleRepository
-                .FindByCondition(v => v.Id == vehicleId, false)
-                .Any();
-
-            if (!vehicleExists)
-                throw new InvalidOperationException($"ID'si {vehicleId} olan araç bulunamadı.");
-
-            try
-            {
-                var maintenances = _manager.MaintenanceRepository.GetByVehicle(vehicleId, false);
-                var count = maintenances.Count();
-                return await Task.FromResult(count);
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Toplam bakım sayısı hesaplanırken bir hata oluştu.", ex);
-            }
-        }
-
-        public async Task<object> GetMonthlyMaintenanceReportAsync(int year, int month)
-        {
-            if (year < 2000 || year > DateTime.Now.Year)
-                throw new ArgumentException("Geçerli bir yıl belirtilmelidir (2000 - günümüz).", nameof(year));
-
-            if (month < 1 || month > 12)
-                throw new ArgumentException("Geçerli bir ay belirtilmelidir (1-12).", nameof(month));
-
-            try
-            {
-                var maintenances = _manager.MaintenanceRepository.FindAll(false);
-                var monthlyMaintenances = maintenances.Where(m => m.DateTime.Year == year && m.DateTime.Month == month);
-
-                var report = new
-                {
-                    Year = year,
-                    Month = month,
-                    MonthName = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(month),
-                    TotalCost = monthlyMaintenances.Sum(m => m.Cost),
-                    TotalCount = monthlyMaintenances.Count(),
-                    VehicleBreakdown = monthlyMaintenances
-                        .GroupBy(m => m.VehicleId)
-                        .Select(g => new
-                        {
-                            VehicleId = g.Key,
-                            Cost = g.Sum(m => m.Cost),
-                            Count = g.Count()
-                        })
-                        .ToList()
-                };
-
-                return await Task.FromResult(report);
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("Aylık bakım raporu oluşturulurken bir hata oluştu.", ex);
-            }
-        }
-
-        public void UpdateWithDto(MaintenanceDto maintenanceDto)
+        public void UpdateWithDto(MaintenanceDto maintenanceDto,AppUser user)
         {
             if (maintenanceDto == null)
                 throw new ArgumentNullException(nameof(maintenanceDto), "Güncellenecek bakım bilgisi boş olamaz.");
@@ -650,12 +412,18 @@ namespace AracBakim.Business.Concrets
 
             try
             {
+                var oldValues = _mapper.Map<MaintenanceDto>(exist);
+
                 var maintenance = _mapper.Map<MaintenanceTracking>(maintenanceDto);
                 _manager.MaintenanceRepository.Update(maintenance);
                 _manager.Save();
+                _logger.LogUpdate(oldValues, maintenanceDto,user);
+
             }
             catch (Exception ex)
             {
+                _logger.LogError("Bakım kaydı güncellenirken hata oluştu.", ex);
+
                 throw new InvalidOperationException("Bakım kaydı güncellenirken bir hata oluştu.", ex);
             }
         }

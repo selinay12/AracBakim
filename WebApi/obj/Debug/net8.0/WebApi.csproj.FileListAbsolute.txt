@@ -639,3 +639,7 @@ C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\obj\Debug\net8.0\WebApi.csp
 C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\obj\Debug\net8.0\WebApi.genruntimeconfig.cache
 C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\obj\Debug\net8.0\ref\WebApi.dll
 C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\bin\Debug\net8.0\nLog.config
+C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\bin\Debug\net8.0\NLog.dll
+C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\bin\Debug\net8.0\NLog.Extensions.Logging.dll
+C:\Users\smyrs\OneDrive\Masaüstü\AracBakim1\WebApi\bin\Debug\net8.0\NLog.Web.AspNetCore.dll

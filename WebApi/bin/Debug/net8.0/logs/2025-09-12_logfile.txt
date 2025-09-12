@@ -1,0 +1,2 @@
+2025-09-12 15:30:32.2511 INFO Kullanıcı giriş yaptı: seyma58@gmail.com
+2025-09-12 15:31:05.9404 WARN Delete işlemi. Kullanıcı: şeyma usta, Silinen: {"Id":19,"DoorNo":"RET","LineId":7,"NumberPlate":"34AB34","MaintenanceRecords":[],"TotalMaintenanceCost":0,"TotalMaintenanceCount":0}

@@ -11,5 +11,6 @@ namespace AracBakim.Business.Interfaces
         IVehicleService vehicleService { get; }
         IMaintenanceService maintenanceService { get; }
         IAuthService authService { get; }
+        ILineService lineService { get; }
     }
 }

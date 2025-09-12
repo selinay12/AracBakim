@@ -14,21 +14,17 @@ builder.Services.AddHttpClient("ApiClient", client =>
     client.BaseAddress = new Uri("https://localhost:5001/");
     client.DefaultRequestHeaders.Accept.Add(new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
     
-    // Timeout ve retry ayarları ekleyelim
     client.Timeout = TimeSpan.FromSeconds(30);
     client.DefaultRequestHeaders.ConnectionClose = false;
 })
 .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
-    // SSL sertifika doğrulamasını development'ta devre dışı bırak
     ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true,
-    // Keep-alive bağlantıları etkinleştir
     UseProxy = false,
     AutomaticDecompression = System.Net.DecompressionMethods.GZip | System.Net.DecompressionMethods.Deflate
 })
-.AddPolicyHandler(GetRetryPolicy()); // Retry policy ekleyelim
+.AddPolicyHandler(GetRetryPolicy()); 
 
-// Add session support
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -39,7 +35,6 @@ builder.Services.AddSession(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -56,38 +51,40 @@ app.UseSession();
 
 app.UseAuthorization();
 
-// Add authentication middleware
 app.Use(async (context, next) =>
 {
+
     var path = context.Request.Path.Value?.ToLower();
-    var isAuthPage = path?.Contains("/auth/") == true;
-    var isHomePage = path == "/" || path == "/home";
     var hasToken = context.Session.GetString("AuthToken") != null;
-    
-    // Allow access to auth pages and home page without authentication
-    if (isAuthPage || isHomePage)
+
+    var isAuthPage = path?.StartsWith("/auth/") == true;
+    var isStatic = path?.StartsWith("/css/") == true
+                  || path?.StartsWith("/js/") == true
+                  || path?.StartsWith("/lib/") == true
+                  || path == "/favicon.ico";
+
+    if (isAuthPage || isStatic)
     {
         await next();
         return;
     }
-    
-    // Redirect to login if not authenticated
+
     if (!hasToken)
     {
         context.Response.Redirect("/Auth/Login");
         return;
     }
-    
-    await next();
-});
 
+    await next();
+    
+});
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Auth}/{action=Login}/{id?}");
+
 
 app.Run();
 
-// Retry policy tanımlayalım
 static IAsyncPolicy<HttpResponseMessage> GetRetryPolicy()
 {
     return HttpPolicyExtensions

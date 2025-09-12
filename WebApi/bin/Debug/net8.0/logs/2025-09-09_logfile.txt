@@ -1,0 +1,4 @@
+2025-09-09 09:05:12.6068 INFO Kullanıcı giriş yaptı: seyma58@gmail.com
+2025-09-09 09:05:51.7468 INFO Update işlemi. Kullanıcı: şeyma usta, Eski: {"Id":9,"LineId":"522b"}, Yeni: {"Id":9,"LineId":"522B"}
+2025-09-09 09:10:30.9286 WARN Delete işlemi. Kullanıcı: şeyma usta, Silinen: {"Id":18,"DoorNo":"A59","LineId":9,"NumberPlate":"34AB348","MaintenanceRecords":[],"TotalMaintenanceCost":0,"TotalMaintenanceCount":0}
+2025-09-09 10:20:47.4054 INFO Kullanıcı giriş yaptı: seyma58@gmail.com

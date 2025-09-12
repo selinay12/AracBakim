@@ -36,6 +36,26 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/smyrs/OneDrive/Masaüstü/AracBakim1/UI/Views/Line/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/smyrs/OneDrive/Masaüstü/AracBakim1/UI/Views/Line/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/smyrs/OneDrive/Masaüstü/AracBakim1/UI/Views/Line/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/smyrs/OneDrive/Masaüstü/AracBakim1/UI/Views/Line/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/smyrs/OneDrive/Masaüstü/AracBakim1/UI/Views/Line/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/smyrs/OneDrive/Masaüstü/AracBakim1/UI/Views/Maintenance/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFpbnRlbmFuY2VcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 

@@ -10,21 +10,20 @@ namespace AracBakim.Business.Interfaces
 {
     public interface IVehicleService
     {
-        // Async methods
+       
         Task<IEnumerable<Vehicle>> GetAllAsync();
         Task<Vehicle> GetByIdAsync(int id);
         Task AddAsync(VehicleDto vehicleDto);
-        Task UpdateAsync(VehicleDto vehicleDto);
+        Task UpdateAsync(VehicleDto vehicleDto,AppUser user);
         Task DeleteAsync(int id);
-        
-        // DTO methods
+      
         VehicleDto GetByIdWithDto(int id);
         void CreateWithDto(VehicleDto vehicleDto);
-        void UpdateWithDto(VehicleDto vehicleDto);
-        void DeleteWithDto(VehicleDto vehicleDto);
+        void UpdateWithDto(VehicleDto vehicleDto,AppUser user);
+        void DeleteWithDto(VehicleDto vehicleDto,AppUser user);
         IQueryable<VehicleDto> FindAllWithDto(bool track);
         
-        // Detail methods
+     
         IQueryable<VehicleDetailDto> FindAllWithDetails(bool track);
         VehicleDetailDto GetByIdWithDetails(int id);
     }

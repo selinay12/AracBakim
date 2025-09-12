@@ -12,17 +12,12 @@ namespace AracBakim.Entities.DTOs
         public int VehicleCount { get; set; }
         public decimal AverageCostPerMaintenance { get; set; }
         public decimal AverageCostPerVehicle { get; set; }
-        
-        // Aylık dağılım
+     
         public List<MonthlyCostDto> MonthlyCosts { get; set; } = new List<MonthlyCostDto>();
-        
-        // Araç bazında dağılım
+    
         public List<VehicleCostSummaryDto> VehicleCosts { get; set; } = new List<VehicleCostSummaryDto>();
-        
-        // Araç bazında dağılım (alternatif isim)
         public List<VehicleCostSummaryDto> VehicleBreakdown { get; set; } = new List<VehicleCostSummaryDto>();
-        
-        // Formatlanmış veriler
+     
         public string FormattedTotalCost => TotalCost.ToString("C");
         public string FormattedAverageCostPerMaintenance => AverageCostPerMaintenance.ToString("C");
         public string FormattedAverageCostPerVehicle => AverageCostPerVehicle.ToString("C");
@@ -38,8 +33,6 @@ namespace AracBakim.Entities.DTOs
         public decimal TotalCost { get; set; }
         public decimal Cost { get; set; }
         public decimal AverageCost { get; set; }
-        
-        // Formatlanmış veriler
         public string FormattedTotalCost => TotalCost.ToString("C");
         public string FormattedAverageCost => AverageCost.ToString("C");
     }
@@ -53,8 +46,6 @@ namespace AracBakim.Entities.DTOs
         public int TotalCount { get; set; }
         public decimal TotalCost { get; set; }
         public decimal AverageCost { get; set; }
-        
-        // Formatlanmış veriler
         public string FormattedTotalCost => TotalCost.ToString("C");
         public string FormattedAverageCost => AverageCost.ToString("C");
     }

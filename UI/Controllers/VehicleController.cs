@@ -1,5 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
 using AracBakim.Entities.DTOs;
+using Microsoft.AspNetCore.Mvc;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using UI.Models;
@@ -17,7 +19,7 @@ namespace UI.Controllers
             _logger = logger;
         }
 
-        // GET: Vehicle
+
         public async Task<IActionResult> Index()
         {
             try
@@ -75,7 +77,6 @@ namespace UI.Controllers
             }
         }
 
-        // GET: Vehicle/Details/5
         public async Task<IActionResult> Details(int id)
         {
             try
@@ -111,13 +112,44 @@ namespace UI.Controllers
             }
         }
 
-        // GET: Vehicle/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+            try
+            {
+                var client = _httpClientFactory.CreateClient("ApiClient");
+                var response = await client.GetAsync("api/line");
+
+                if (response.IsSuccessStatusCode)
+                {
+                    var content = await response.Content.ReadAsStringAsync();
+                    var apiResponse = JsonSerializer.Deserialize<ApiResponse<List<LineDto>>>(content, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                    if (apiResponse?.Success == true && apiResponse.Data != null)
+                    {
+                        ViewBag.Lines = apiResponse.Data.Select(l => new { Value = l.Id, Text = l.LineId }).ToList();
+                    }
+                    else
+                    {
+                        ViewBag.Lines = new List<object>();
+                    }
+                }
+                else
+                {
+                    ViewBag.Lines = new List<object>();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading lines for vehicle create");
+                ViewBag.Lines = new List<object>();
+            }
+
             return View();
         }
 
-        // POST: Vehicle/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(VehicleCreateDto vehicleCreateDto)
@@ -131,7 +163,6 @@ namespace UI.Controllers
             {
                 var client = _httpClientFactory.CreateClient("ApiClient");
                 
-                // Convert VehicleCreateDto to VehicleDto
                 var vehicleDto = new VehicleDto
                 {
                     DoorNo = vehicleCreateDto.DoorNo,
@@ -161,25 +192,27 @@ namespace UI.Controllers
             }
         }
 
-        // GET: Vehicle/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
             try
             {
                 var client = _httpClientFactory.CreateClient("ApiClient");
-                var response = await client.GetAsync($"api/vehicle/{id}");
+                
+                var vehicleResponse = await client.GetAsync($"api/vehicle/{id}");
+                
+                var linesResponse = await client.GetAsync("api/line");
 
-                if (response.IsSuccessStatusCode)
+                if (vehicleResponse.IsSuccessStatusCode)
                 {
-                    var content = await response.Content.ReadAsStringAsync();
-                    var apiResponse = JsonSerializer.Deserialize<ApiResponse<VehicleDto>>(content, new JsonSerializerOptions
+                    var vehicleContent = await vehicleResponse.Content.ReadAsStringAsync();
+                    var vehicleApiResponse = JsonSerializer.Deserialize<ApiResponse<VehicleDto>>(vehicleContent, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
                     
-                    if (apiResponse?.Success == true && apiResponse.Data != null)
+                    if (vehicleApiResponse?.Success == true && vehicleApiResponse.Data != null)
                     {
-                        var vehicle = apiResponse.Data;
+                        var vehicle = vehicleApiResponse.Data;
                         var updateDto = new VehicleUpdateDto
                         {
                             Id = vehicle.Id,
@@ -187,6 +220,29 @@ namespace UI.Controllers
                             LineId = vehicle.LineId,
                             NumberPlate = vehicle.NumberPlate
                         };
+
+                        // Hat listesini ViewBag'e ekle
+                        if (linesResponse.IsSuccessStatusCode)
+                        {
+                            var linesContent = await linesResponse.Content.ReadAsStringAsync();
+                            var linesApiResponse = JsonSerializer.Deserialize<ApiResponse<List<LineDto>>>(linesContent, new JsonSerializerOptions
+                            {
+                                PropertyNameCaseInsensitive = true
+                            });
+
+                            if (linesApiResponse?.Success == true && linesApiResponse.Data != null)
+                            {
+                                ViewBag.Lines = linesApiResponse.Data.Select(l => new { Value = l.Id, Text = l.LineId }).ToList();
+                            }
+                            else
+                            {
+                                ViewBag.Lines = new List<object>();
+                            }
+                        }
+                        else
+                        {
+                            ViewBag.Lines = new List<object>();
+                        }
 
                         return View(updateDto);
                     }
@@ -206,35 +262,49 @@ namespace UI.Controllers
             }
         }
 
-        // POST: Vehicle/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, VehicleUpdateDto vehicleUpdateDto)
         {
             if (id != vehicleUpdateDto.Id)
-            {
                 return NotFound();
-            }
 
             if (!ModelState.IsValid)
-            {
                 return View(vehicleUpdateDto);
-            }
 
             try
             {
                 var client = _httpClientFactory.CreateClient("ApiClient");
-                
-                // Convert VehicleUpdateDto to VehicleDto
-                var vehicleDto = new VehicleDto
+
+                var token = HttpContext.Session.GetString("AuthToken");
+                if (string.IsNullOrEmpty(token))
+                    return RedirectToAction("Login", "Auth");
+                client.DefaultRequestHeaders.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+                var handler = new JwtSecurityTokenHandler();
+                var jwt = handler.ReadJwtToken(token);
+                var userIdStr = jwt.Claims.FirstOrDefault(c =>
+                                    c.Type == ClaimTypes.NameIdentifier ||
+                                    c.Type == "nameid" ||
+                                    c.Type == "sub" ||
+                                    c.Type == "uid")
+                                ?.Value;
+
+                if (!Guid.TryParse(userIdStr, out var userId))
                 {
-                    Id = vehicleUpdateDto.Id,
-                    DoorNo = vehicleUpdateDto.DoorNo,
-                    LineId = vehicleUpdateDto.LineId,
-                    NumberPlate = vehicleUpdateDto.NumberPlate
+                    ModelState.AddModelError("", "Kullanıcı kimliği okunamadı.");
+                    return View(vehicleUpdateDto);
+                }
+
+                var payload = new
+                {
+                    vehicle = vehicleUpdateDto,   
+                    user = new { id = userId } 
                 };
-                
-                var json = JsonSerializer.Serialize(vehicleDto);
+
+                var json = JsonSerializer.Serialize(payload,
+                    new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 var response = await client.PutAsync($"api/vehicle/{id}", content);
@@ -245,7 +315,19 @@ namespace UI.Controllers
                     return RedirectToAction(nameof(Index));
                 }
 
-                ModelState.AddModelError("", "Araç güncellenemedi.");
+                // Hata mesajını mümkünse API’den al
+                var err = await response.Content.ReadAsStringAsync();
+                try
+                {
+                    var apiErr = JsonSerializer.Deserialize<ApiResponse<object>>(err,
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                    ModelState.AddModelError("", apiErr?.Message ?? "Araç güncellenemedi.");
+                }
+                catch
+                {
+                    ModelState.AddModelError("", "Araç güncellenemedi.");
+                }
+
                 return View(vehicleUpdateDto);
             }
             catch (Exception ex)
@@ -254,9 +336,9 @@ namespace UI.Controllers
                 ModelState.AddModelError("", "Bir hata oluştu. Lütfen tekrar deneyin.");
                 return View(vehicleUpdateDto);
             }
+
         }
 
-        // GET: Vehicle/Delete/5
         public async Task<IActionResult> Delete(int id)
         {
             try
@@ -292,15 +374,47 @@ namespace UI.Controllers
             }
         }
 
-        // POST: Vehicle/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+          
             try
             {
                 var client = _httpClientFactory.CreateClient("ApiClient");
-                var response = await client.DeleteAsync($"api/vehicle/{id}");
+
+                var token = HttpContext.Session.GetString("AuthToken");
+                if (string.IsNullOrEmpty(token))
+                    return RedirectToAction("Login", "Auth");
+                client.DefaultRequestHeaders.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+                var handler = new JwtSecurityTokenHandler();
+                var jwt = handler.ReadJwtToken(token);
+                var userIdStr = jwt.Claims.FirstOrDefault(c =>
+                                    c.Type == ClaimTypes.NameIdentifier ||
+                                    c.Type == "nameid" ||
+                                    c.Type == "sub" ||
+                                    c.Type == "uid")
+                                ?.Value;
+
+                if (!Guid.TryParse(userIdStr, out var userId))
+                {
+                    TempData["ErrorMessage"] = "Kullanıcı kimliği okunamadı.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var body = new { id = userId };
+                var json = JsonSerializer.Serialize(body,
+                    new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var request = new HttpRequestMessage(HttpMethod.Delete, $"api/vehicle/{id}")
+                {
+                    Content = content
+                };
+
+                var response = await client.SendAsync(request);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -308,7 +422,18 @@ namespace UI.Controllers
                     return RedirectToAction(nameof(Index));
                 }
 
-                TempData["ErrorMessage"] = "Araç silinemedi.";
+                var err = await response.Content.ReadAsStringAsync();
+                try
+                {
+                    var apiErr = JsonSerializer.Deserialize<ApiResponse<object>>(err,
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                    TempData["ErrorMessage"] = apiErr?.Message ?? "Araç silinemedi.";
+                }
+                catch
+                {
+                    TempData["ErrorMessage"] = $"Araç silinemedi. HTTP Status: {response.StatusCode}";
+                }
+
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -317,6 +442,7 @@ namespace UI.Controllers
                 TempData["ErrorMessage"] = "Bir hata oluştu.";
                 return RedirectToAction(nameof(Index));
             }
+
         }
     }
 }

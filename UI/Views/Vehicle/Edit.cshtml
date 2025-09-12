@@ -39,14 +39,16 @@
                 
                 <div class="col-md-4">
                     <div class="form-group">
-                        <label asp-for="LineId" class="control-label">Hat ID</label>
+                        <label asp-for="LineId" class="control-label">Hat Seçin</label>
                         <div class="input-group">
                             <div class="input-group-prepend">
                                 <span class="input-group-text">
                                     <i class="fas fa-route"></i>
                                 </span>
                             </div>
-                            <input asp-for="LineId" class="form-control" placeholder="Örn: HAT001, LINE-A" />
+                            <select asp-for="LineId" class="form-control" asp-items="@(new SelectList(ViewBag.Lines, "Value", "Text"))">
+                                <option value="">-- Hat Seçin --</option>
+                            </select>
                         </div>
                         <span asp-validation-for="LineId" class="text-danger"></span>
                     </div>

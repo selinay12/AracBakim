@@ -17,17 +17,29 @@ namespace AracBakim.DataAccess.Context
         }
         public DbSet<Vehicle> Vehicles { get; set; }
         public DbSet<MaintenanceTracking> MaintenanceTrackings { get; set; }
+        public DbSet<Line> Lines { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Line>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.LineId).IsRequired().HasMaxLength(20);
+                entity.HasIndex(e => e.LineId).IsUnique();
+            });
+
             modelBuilder.Entity<Vehicle>(entity =>
             {
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.DoorNo).IsRequired().HasMaxLength(10);
-                entity.Property(e => e.LineId).IsRequired().HasMaxLength(20);
                 entity.Property(e => e.NumberPlate).IsRequired().HasMaxLength(15); 
                 entity.HasIndex(e => e.DoorNo).IsUnique();
                 entity.HasIndex(e => e.NumberPlate).IsUnique();
+                entity.HasOne(e => e.Line)
+                      .WithMany(e => e.Vehicles)
+                      .HasForeignKey(e => e.LineId)
+                      .OnDelete(DeleteBehavior.Restrict);
             });
 
             

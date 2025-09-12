@@ -1,0 +1,63 @@
+@model AracBakim.Entities.DTOs.LineCreateDto
+
+@{
+    ViewData["Title"] = "Yeni Hat Ekle";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Hat Bilgileri</h3>
+                    </div>
+                    <form asp-action="Create" method="post">
+                        <div class="card-body">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            
+                            <div class="form-group">
+                                <label asp-for="LineId" class="control-label">Hat ID *</label>
+                                <input asp-for="LineId" class="form-control" placeholder="Örn: HAT-001" />
+                                <span asp-validation-for="LineId" class="text-danger"></span>
+                                <small class="form-text text-muted">
+                                    Hat ID'si benzersiz olmalıdır ve en fazla 20 karakter olabilir.
+                                </small>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Kaydet
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> İptal
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Bilgi</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">
+                            <i class="fas fa-info-circle"></i>
+                            Yeni bir hat oluşturduğunuzda, bu hata araçlar atanabilir.
+                        </p>
+                        <p class="text-muted">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Hat ID'si benzersiz olmalıdır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

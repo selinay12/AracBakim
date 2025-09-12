@@ -26,13 +26,12 @@ namespace AracBakim.Entities.DTOs
 
         public string VehicleNumberPlate { get; set; } = string.Empty;
         public string VehicleDoorNo { get; set; } = string.Empty;
-        public string VehicleLineId { get; set; } = string.Empty;
+        public int VehicleLineId { get; set; }
 
        
         public string FormattedCost { get; set; } = string.Empty;
         public string FormattedDate { get; set; } = string.Empty;
 
-        // Oluşturulma tarihi (veritabanında yok, sadece DTO'da)
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public int TotalMaintenanceCount { get; set; } = 0;

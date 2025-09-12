@@ -1,5 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
 using AracBakim.Entities.DTOs;
+using Microsoft.AspNetCore.Mvc;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using UI.Models;
@@ -113,7 +115,7 @@ namespace UI.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // Reload vehicles for dropdown
+         
                 await LoadVehiclesForViewBag();
                 return View(maintenanceCreateDto);
             }
@@ -256,10 +258,9 @@ namespace UI.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, MaintenanceUpdateDto maintenanceUpdateDto)
         {
+            
             if (id != maintenanceUpdateDto.Id)
-            {
                 return NotFound();
-            }
 
             if (!ModelState.IsValid)
             {
@@ -270,8 +271,40 @@ namespace UI.Controllers
             try
             {
                 var client = _httpClientFactory.CreateClient("ApiClient");
-                
-                var json = JsonSerializer.Serialize(maintenanceUpdateDto);
+
+                var token = HttpContext.Session.GetString("AuthToken");
+                if (string.IsNullOrEmpty(token))
+                    return RedirectToAction("Login", "Auth");
+
+                client.DefaultRequestHeaders.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+                var handler = new JwtSecurityTokenHandler();
+                var jwt = handler.ReadJwtToken(token);
+                var userIdStr = jwt.Claims.FirstOrDefault(c =>
+                                    c.Type == ClaimTypes.NameIdentifier ||
+                                    c.Type == "nameid" ||
+                                    c.Type == "sub" ||
+                                    c.Type == "uid")
+                                ?.Value;
+
+                if (!Guid.TryParse(userIdStr, out var userId))
+                {
+                    ModelState.AddModelError("", "Kullanıcı kimliği okunamadı.");
+                    await LoadVehiclesForViewBag();
+                    return View(maintenanceUpdateDto);
+                }
+
+                var payload = new
+                {
+                    maintenance = maintenanceUpdateDto,
+                    user = new { id = userId }  
+                };
+
+                var json = JsonSerializer.Serialize(
+                    payload,
+                    new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 var response = await client.PutAsync($"api/maintenance/{id}", content);
@@ -282,22 +315,14 @@ namespace UI.Controllers
                     return RedirectToAction(nameof(Index));
                 }
 
+                
                 var errorContent = await response.Content.ReadAsStringAsync();
                 try
                 {
-                    var errorResponse = JsonSerializer.Deserialize<ApiResponse<object>>(errorContent, new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
-                    
-                    if (errorResponse?.Message != null)
-                    {
-                        ModelState.AddModelError("", errorResponse.Message);
-                    }
-                    else
-                    {
-                        ModelState.AddModelError("", "Bakım kaydı güncellenemedi.");
-                    }
+                    var errorResponse = JsonSerializer.Deserialize<ApiResponse<object>>(errorContent,
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                    ModelState.AddModelError("", errorResponse?.Message ?? "Bakım kaydı güncellenemedi.");
                 }
                 catch
                 {
@@ -314,6 +339,7 @@ namespace UI.Controllers
                 await LoadVehiclesForViewBag();
                 return View(maintenanceUpdateDto);
             }
+
         }
 
         public async Task<IActionResult> Delete(int id)
@@ -355,10 +381,47 @@ namespace UI.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+           
             try
             {
                 var client = _httpClientFactory.CreateClient("ApiClient");
-                var response = await client.DeleteAsync($"api/maintenance/{id}");
+
+                var token = HttpContext.Session.GetString("AuthToken");
+                if (string.IsNullOrEmpty(token))
+                    return RedirectToAction("Login", "Auth");
+
+                client.DefaultRequestHeaders.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+                var handler = new JwtSecurityTokenHandler();
+                var jwt = handler.ReadJwtToken(token);
+                var userIdStr = jwt.Claims.FirstOrDefault(c =>
+                                    c.Type == ClaimTypes.NameIdentifier ||
+                                    c.Type == "nameid" ||
+                                    c.Type == "sub" ||
+                                    c.Type == "uid")
+                                ?.Value;
+
+                if (!Guid.TryParse(userIdStr, out var userId))
+                {
+                    TempData["ErrorMessage"] = "Kullanıcı kimliği okunamadı.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                
+                var body = new { id = userId };
+                var json = JsonSerializer.Serialize(
+                    body,
+                    new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var request = new HttpRequestMessage(HttpMethod.Delete, $"api/maintenance/{id}")
+                {
+                    Content = content
+                };
+
+                var response = await client.SendAsync(request);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -369,19 +432,11 @@ namespace UI.Controllers
                 var errorContent = await response.Content.ReadAsStringAsync();
                 try
                 {
-                    var errorResponse = JsonSerializer.Deserialize<ApiResponse<object>>(errorContent, new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
-                    
-                    if (errorResponse?.Message != null)
-                    {
-                        TempData["ErrorMessage"] = errorResponse.Message;
-                    }
-                    else
-                    {
-                        TempData["ErrorMessage"] = $"Bakım kaydı silinemedi. HTTP Status: {response.StatusCode}";
-                    }
+                    var errorResponse = JsonSerializer.Deserialize<ApiResponse<object>>(errorContent,
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                    TempData["ErrorMessage"] = errorResponse?.Message
+                        ?? $"Bakım kaydı silinemedi. HTTP Status: {response.StatusCode}";
                 }
                 catch
                 {
@@ -396,6 +451,7 @@ namespace UI.Controllers
                 TempData["ErrorMessage"] = "Bir hata oluştu.";
                 return RedirectToAction(nameof(Index));
             }
+
         }
 
 

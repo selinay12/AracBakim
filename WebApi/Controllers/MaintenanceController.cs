@@ -1,11 +1,18 @@
 ﻿using AracBakim.Business.Concrets;
 using AracBakim.Business.Interfaces;
 using AracBakim.Entities.DTOs;
+using AracBakim.Entities.Entity;
+using AracBakim.Entities.Wrapper;
+using AutoMapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.Models;
+using Microsoft.Extensions.Configuration.UserSecrets;
 using System.Globalization;
-using AutoMapper;
+using System.Security.Claims;
+using System.Threading.Tasks;
+using WebApi.Data;
+using WebApi.Models;
+
 
 namespace WebApi.Controllers
 {
@@ -13,11 +20,13 @@ namespace WebApi.Controllers
     [ApiController]
     public class MaintenanceController : ControllerBase
     {
+        private readonly ApplicationDbContext _db;
         private readonly IServiceManager _serviceManager;
         private readonly IMapper _mapper;
 
-        public MaintenanceController(IServiceManager servicemanager, IMapper mapper)
+        public MaintenanceController(IServiceManager servicemanager, IMapper mapper,ApplicationDbContext db)
         {
+            _db=db;
             _serviceManager=servicemanager;
             _mapper = mapper;
         }
@@ -76,15 +85,12 @@ namespace WebApi.Controllers
         {
             try
             {
-                // Debug için log ekleyelim
-                Console.WriteLine($"Vehicle report requested for vehicle ID: {vehicleId}");
+             
 
                 var maintenances = _serviceManager.maintenanceService.GetByVehicle(vehicleId, false).ToList();
-                Console.WriteLine($"Found {maintenances.Count} maintenance records for vehicle {vehicleId}");
+               
 
-                // Araç bilgilerini al
                 var vehicle = await _serviceManager.vehicleService.GetByIdAsync(vehicleId);
-                Console.WriteLine($"Vehicle found: {vehicle?.NumberPlate ?? "Not found"}");
 
                 if (maintenances.Any())
                 {
@@ -93,16 +99,12 @@ namespace WebApi.Controllers
                     var averageCost = maintenanceCount > 0 ? maintenances.Average(m => m.Cost) : 0;
                     var lastMaintenanceDate = maintenances.Max(m => m.DateTime);
                     var firstMaintenanceDate = maintenances.Min(m => m.DateTime);
-
-                    Console.WriteLine($"Total Cost: {totalCost}, Count: {maintenanceCount}, Average: {averageCost}");
-                    Console.WriteLine($"First Date: {firstMaintenanceDate}, Last Date: {lastMaintenanceDate}");
-
                     var vehicleReport = new VehicleCostReportDto
                     {
                         VehicleId = vehicleId,
                         VehicleDoorNo = vehicle?.DoorNo ?? "",
                         VehicleNumberPlate = vehicle?.NumberPlate ?? "",
-                        VehicleLineId = vehicle?.LineId ?? "",
+                        VehicleLineId = vehicle?.LineId ?? 0,
                         TotalMaintenanceCount = maintenanceCount,
                         TotalMaintenanceCost = totalCost,
                         TotalCost = totalCost,
@@ -110,25 +112,28 @@ namespace WebApi.Controllers
                         AverageCost = averageCost,
                         LastMaintenanceDate = lastMaintenanceDate,
                         FirstMaintenanceDate = firstMaintenanceDate,
-                        MonthlyCosts = maintenances
-                            .GroupBy(m => new { m.DateTime.Year, m.DateTime.Month })
-                            .Select(g => new MonthlyCostDto
+                        MonthlyCosts = Enumerable.Range(1, 12)
+                            .Select(month =>
                             {
-                                Year = g.Key.Year,
-                                Month = g.Key.Month,
-                                MonthName = CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetMonthName(g.Key.Month),
-                                Cost = g.Sum(m => m.Cost),
-                                Count = g.Count(),
-                                MaintenanceCount = g.Count(),
-                                TotalCost = g.Sum(m => m.Cost),
-                                AverageCost = g.Count() > 0 ? g.Average(m => m.Cost) : 0
+                                var monthMaintenances = maintenances.Where(m => m.DateTime.Month == month);
+                                var count = monthMaintenances.Count();
+                                var sum = monthMaintenances.Sum(m => m.Cost);
+                                return new MonthlyCostDto
+                                {
+                                    Year = DateTime.Now.Year,
+                                    Month = month,
+                                    MonthName = CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetMonthName(month),
+                                    Cost = sum,
+                                    Count = count,
+                                    MaintenanceCount = count,
+                                    TotalCost = sum,
+                                    AverageCost = count > 0 ? sum / count : 0
+                                };
                             })
-                            .OrderBy(m => m.Year)
-                            .ThenBy(m => m.Month)
+                            .OrderBy(m => m.Month)
                             .ToList()
                     };
 
-                    Console.WriteLine($"Vehicle report created successfully. Total cost: {vehicleReport.TotalCost}");
 
                     return Ok(new ApiResponse<VehicleCostReportDto>
                     {
@@ -145,7 +150,7 @@ namespace WebApi.Controllers
                         VehicleId = vehicleId,
                         VehicleDoorNo = vehicle?.DoorNo ?? "",
                         VehicleNumberPlate = vehicle?.NumberPlate ?? "",
-                        VehicleLineId = vehicle?.LineId ?? "",
+                        VehicleLineId = vehicle?.LineId ?? 0,
                         TotalMaintenanceCount = 0,
                         TotalMaintenanceCost = 0,
                         TotalCost = 0,
@@ -216,10 +221,13 @@ namespace WebApi.Controllers
         [HttpGet("yearly-report/{year:int}")]
         public IActionResult GetYearlyReport(int year)
         {
+            
             try
             {
                 var maintenances = _serviceManager.maintenanceService.FindAllWithDto(false).ToList();
                 var yearlyMaintenances = maintenances.Where(m => m.DateTime.Year == year).ToList();
+                var vehicles = _serviceManager.vehicleService.FindAllWithDto(false).ToList();
+                var vmap = vehicles.ToDictionary(v => v.Id, v => v);
 
                 var yearlyReport = new YearlyCostReportDto
                 {
@@ -227,29 +235,50 @@ namespace WebApi.Controllers
                     TotalCost = yearlyMaintenances.Sum(m => m.Cost),
                     TotalCount = yearlyMaintenances.Count,
                     TotalMaintenanceCount = yearlyMaintenances.Count,
-                    MonthlyCosts = yearlyMaintenances
-                        .GroupBy(m => m.DateTime.Month)
-                        .Select(g => new MonthlyCostDto
+                    VehicleCount = yearlyMaintenances.Select(m => m.VehicleId).Distinct().Count(),
+
+                    MonthlyCosts = Enumerable.Range(1, 12)
+                        .Select(mnth =>
                         {
-                            Year = year,
-                            Month = g.Key,
-                            MonthName = CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetMonthName(g.Key),
-                            Cost = g.Sum(m => m.Cost),
-                            Count = g.Count()
+                            var g = yearlyMaintenances.Where(x => x.DateTime.Month == mnth);
+                            var count = g.Count();
+                            var sum = g.Sum(x => x.Cost);
+                            return new MonthlyCostDto
+                            {
+                                Year = year,
+                                Month = mnth,
+                                MonthName = CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetMonthName(mnth),
+                                Count = count,
+                                Cost = sum,
+                                MaintenanceCount = count,
+                                TotalCost = sum,
+                                AverageCost = count > 0 ? sum / count : 0
+                            };
                         })
-                        .OrderBy(m => m.Month)
+                        .OrderBy(x => x.Month)
                         .ToList(),
+                  
                     VehicleCosts = yearlyMaintenances
                         .GroupBy(m => m.VehicleId)
-                        .Select(g => new VehicleCostSummaryDto
+                        .Select(g =>
                         {
-                            VehicleId = g.Key,
-                            TotalCost = g.Sum(m => m.Cost),
-                            TotalCount = g.Count()
+                            vmap.TryGetValue(g.Key, out var v);
+                            return new VehicleCostSummaryDto
+                            {
+                                VehicleId = g.Key,
+                                VehicleDoorNo = v?.DoorNo ?? string.Empty,
+                                VehicleNumberPlate = v?.NumberPlate ?? string.Empty,
+                                MaintenanceCount = g.Count(),
+                                TotalCount = g.Count(),
+                                TotalCost = g.Sum(m => m.Cost),
+                                AverageCost = g.Count() > 0 ? g.Average(m => m.Cost) : 0
+                            };
                         })
                         .OrderByDescending(v => v.TotalCost)
                         .ToList()
                 };
+
+                yearlyReport.VehicleBreakdown = yearlyReport.VehicleCosts;
 
                 return Ok(new ApiResponse<YearlyCostReportDto>
                 {
@@ -267,6 +296,8 @@ namespace WebApi.Controllers
                     Data = null
                 });
             }
+
+
         }
 
         [HttpGet("{id:int}")]
@@ -362,37 +393,96 @@ namespace WebApi.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public IActionResult UpdateMaintenance([FromRoute(Name = "id")] int id, [FromBody] MaintenanceUpdateDto maintenanceUpdateDto)
+        public async Task<IActionResult> UpdateMaintenance([FromRoute(Name = "id")] int id, [FromBody] UpdateMaintenanceRequest req)
         {
-            if (id != maintenanceUpdateDto.Id)
-            {
-                return BadRequest(new ApiResponse<object>
-                {
-                    Success = false,
-                    Message = "URL'deki ID ile gönderilen veri ID'si eşleşmiyor.",
-                    Data = null
-                });
-            }
+            //if (id != maintenanceUpdateDto.Id)
+            //{
+            //    return BadRequest(new ApiResponse<object>
+            //    {
+            //        Success = false,
+            //        Message = "URL'deki ID ile gönderilen veri ID'si eşleşmiyor.",
+            //        Data = null
+            //    });
+            //}
+
+            //try
+            //{
+            //    // 1) Claims’ten Guid userId al
+            //    var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            //    if (!Guid.TryParse(userIdStr, out var userId))
+            //        return Unauthorized(new ApiResponse<object> { Success=false, Message="Kullanıcı kimliği bulunamadı.", Data=null });
+
+            //    // 2) AppUser’ı DB’den getir
+            //    var user = await _db.Users.FindAsync(userId);            // <-- SORUDAKİ SATIRIN SENDeki KARŞILIĞI
+            //    if (user is null)
+            //        return Unauthorized(new ApiResponse<object> { Success=false, Message="Kullanıcı bulunamadı.", Data=null });
+            //    var maintenanceDto = new MaintenanceDto
+            //    {
+            //        Id = maintenanceUpdateDto.Id,
+            //        DateTime = maintenanceUpdateDto.DateTime,
+            //        Description = maintenanceUpdateDto.Description,
+            //        Cost = maintenanceUpdateDto.Cost,
+            //        VehicleId = maintenanceUpdateDto.VehicleId
+            //    };
+
+            //    _serviceManager.maintenanceService.UpdateWithDto(maintenanceDto,user);
+            //    return Ok(new ApiResponse<object>
+            //    {
+            //        Success = true,
+            //        Message = "Bakım kaydı başarıyla güncellendi.",
+            //        Data = null
+            //    });
+            //}
+            //catch (Exception)
+            //{
+            //    return BadRequest(new ApiResponse<object>
+            //    {
+            //        Success = false,
+            //        Message = "Bakım kaydı güncellenirken hata oluştu.",
+            //        Data = null
+            //    });
+            //}
+            if (req is null || req.Maintenance is null || req.User is null)
+                return BadRequest(new ApiResponse<object> { Success = false, Message = "Geçersiz veri.", Data = null });
+
+            if (id != req.Maintenance.Id)
+                return BadRequest(new ApiResponse<object> { Success = false, Message = "URL'deki ID ile gönderilen veri ID'si eşleşmiyor.", Data = null });
 
             try
             {
-                // Convert MaintenanceUpdateDto to MaintenanceDto
+                // Body'den gelen AppUser'ı olduğu gibi kullanma — sadece Id ile DB’den doğrula
+                var userFromDb = await _db.Users.FindAsync(req.User.Id);
+                if (userFromDb is null)
+                    return Unauthorized(new ApiResponse<object> { Success = false, Message = "Kullanıcı bulunamadı.", Data = null });
+
+                // Dilersen Exists kontrolü ekleyebilirsin:
+                // if (!_serviceManager.maintenanceService.Exists(id)) return NotFound(...);
+
                 var maintenanceDto = new MaintenanceDto
                 {
-                    Id = maintenanceUpdateDto.Id,
-                    DateTime = maintenanceUpdateDto.DateTime,
-                    Description = maintenanceUpdateDto.Description,
-                    Cost = maintenanceUpdateDto.Cost,
-                    VehicleId = maintenanceUpdateDto.VehicleId
+                    Id          = req.Maintenance.Id,
+                    DateTime    = req.Maintenance.DateTime,
+                    Description = req.Maintenance.Description,
+                    Cost        = req.Maintenance.Cost,
+                    VehicleId   = req.Maintenance.VehicleId
                 };
 
-                _serviceManager.maintenanceService.UpdateWithDto(maintenanceDto);
+                _serviceManager.maintenanceService.UpdateWithDto(maintenanceDto, userFromDb);
+
                 return Ok(new ApiResponse<object>
                 {
                     Success = true,
                     Message = "Bakım kaydı başarıyla güncellendi.",
                     Data = null
                 });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new ApiResponse<object> { Success = false, Message = ex.Message, Data = null });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new ApiResponse<object> { Success = false, Message = ex.Message, Data = null });
             }
             catch (Exception)
             {
@@ -403,18 +493,70 @@ namespace WebApi.Controllers
                     Data = null
                 });
             }
+
         }
 
         [HttpDelete("{id:int}")]
-        public IActionResult DeleteMaintenance([FromRoute(Name = "id")] int id)
+        public IActionResult DeleteMaintenance([FromRoute(Name = "id")] int id,[FromBody] AppUser user)
         {
+            //try
+            //{
+            //    var maintenanceDto = _serviceManager.maintenanceService.GetByIdWithDto(id);
+
+            //    _serviceManager.maintenanceService.DeleteWithDto(maintenanceDto,user);
+
+            //    return Ok(new ApiResponse<object>
+            //    {
+            //        Success = true,
+            //        Message = "Bakım kaydı başarıyla silindi.",
+            //        Data = null
+            //    });
+            //}
+            //catch (ArgumentException ex)
+            //{
+            //    return BadRequest(new ApiResponse<object>
+            //    {
+            //        Success = false,
+            //        Message = ex.Message,
+            //        Data = null
+            //    });
+            //}
+            //catch (InvalidOperationException ex)
+            //{
+            //    return BadRequest(new ApiResponse<object>
+            //    {
+            //        Success = false,
+            //        Message = ex.Message,
+            //        Data = null
+            //    });
+            //}
+            //catch (Exception)
+            //{
+            //    return BadRequest(new ApiResponse<object>
+            //    {
+            //        Success = false,
+            //        Message = "Bakım kaydı silinirken hata oluştu.",
+            //        Data = null
+            //    });
+            //}
+            if (user is null || user.Id == Guid.Empty)
+                return BadRequest(new ApiResponse<object> { Success = false, Message = "Geçersiz kullanıcı.", Data = null });
+
             try
             {
-                // Get maintenance record first to check if it exists
-                var maintenanceDto = _serviceManager.maintenanceService.GetByIdWithDto(id);
+                // AppUser’ı DB’den doğrula
+                var userFromDb = _db.Users.Find(user.Id);
+                if (userFromDb is null)
+                    return Unauthorized(new ApiResponse<object> { Success = false, Message = "Kullanıcı bulunamadı.", Data = null });
 
-                // Delete using the retrieved DTO
-                _serviceManager.maintenanceService.DeleteWithDto(maintenanceDto);
+                // Kayıt var mı (opsiyonel):
+                // if (!_serviceManager.maintenanceService.Exists(id)) return NotFound(...);
+
+                var maintenanceDto = _serviceManager.maintenanceService.GetByIdWithDto(id);
+                if (maintenanceDto == null)
+                    return NotFound(new ApiResponse<object> { Success = false, Message = "Bakım kaydı bulunamadı.", Data = null });
+
+                _serviceManager.maintenanceService.DeleteWithDto(maintenanceDto, userFromDb);
 
                 return Ok(new ApiResponse<object>
                 {
@@ -425,21 +567,11 @@ namespace WebApi.Controllers
             }
             catch (ArgumentException ex)
             {
-                return BadRequest(new ApiResponse<object>
-                {
-                    Success = false,
-                    Message = ex.Message,
-                    Data = null
-                });
+                return BadRequest(new ApiResponse<object> { Success = false, Message = ex.Message, Data = null });
             }
             catch (InvalidOperationException ex)
             {
-                return BadRequest(new ApiResponse<object>
-                {
-                    Success = false,
-                    Message = ex.Message,
-                    Data = null
-                });
+                return Conflict(new ApiResponse<object> { Success = false, Message = ex.Message, Data = null });
             }
             catch (Exception)
             {
@@ -450,6 +582,7 @@ namespace WebApi.Controllers
                     Data = null
                 });
             }
+
         }
 
         [HttpGet("vehicle/{vehicleId:int}")]
@@ -587,7 +720,6 @@ namespace WebApi.Controllers
 
 
 
-        // New Vehicle Cost Report Endpoint
         [HttpGet("vehiclecostreport")]
         public IActionResult GetVehicleCostReport([FromQuery] int? vehicleId = null, [FromQuery] int? year = null)
         {
@@ -650,7 +782,6 @@ namespace WebApi.Controllers
             }
         }
 
-        // New Yearly Cost Report Endpoint
         [HttpGet("yearlycostreport")]
         public IActionResult GetYearlyCostReport([FromQuery] int? year = null)
         {
@@ -698,7 +829,6 @@ namespace WebApi.Controllers
             }
         }
 
-        // New Maintenance History Endpoint
         [HttpGet("history")]
         public IActionResult GetMaintenanceHistory([FromQuery] int? vehicleId = null, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
         {
@@ -742,8 +872,6 @@ namespace WebApi.Controllers
                 });
             }
         }
-
-
 
 
         public class MaintenanceSummary

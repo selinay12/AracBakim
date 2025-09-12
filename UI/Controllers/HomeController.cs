@@ -4,7 +4,6 @@ using AracBakim.Entities.DTOs;
 using System.Text.Json;
 using UI.Models;
 
-
 namespace UI.Controllers
 {
     public class HomeController : Controller
@@ -24,15 +23,14 @@ namespace UI.Controllers
             {
                 var client = _httpClientFactory.CreateClient("ApiClient");
                 
-                // Load dashboard data
                 ViewBag.VehicleCount = 0;
                 ViewBag.MaintenanceCount = 0;
                 ViewBag.TotalCost = 0m;
                 ViewBag.ActiveMaintenanceCount = 0;
+                ViewBag.LineCount = 0;
                 ViewBag.RecentMaintenance = new List<object>();
                 ViewBag.VehicleStatus = new List<object>();
 
-                // Load vehicles
                 var vehiclesResponse = await client.GetAsync("api/vehicle/details");
                 if (vehiclesResponse.IsSuccessStatusCode)
                 {
@@ -69,7 +67,6 @@ namespace UI.Controllers
                     _logger.LogWarning("Vehicles API returned status code: {StatusCode}", vehiclesResponse.StatusCode);
                 }
 
-                // Load maintenance records
                 var maintenanceResponse = await client.GetAsync("api/maintenance");
                 if (maintenanceResponse.IsSuccessStatusCode)
                 {
@@ -110,16 +107,50 @@ namespace UI.Controllers
                     _logger.LogWarning("Maintenance API returned status code: {StatusCode}", maintenanceResponse.StatusCode);
                 }
 
+                var lineResponse = await client.GetAsync("api/line");
+                if (lineResponse.IsSuccessStatusCode)
+                {
+                    var lineContent = await lineResponse.Content.ReadAsStringAsync();
+                    _logger.LogInformation("Line API Response: {Response}", lineContent);
+                    
+                    try
+                    {
+                        var apiResponse = JsonSerializer.Deserialize<ApiResponse<List<LineDto>>>(lineContent, new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                        
+                        if (apiResponse?.Success == true && apiResponse.Data != null)
+                        {
+                            ViewBag.LineCount = apiResponse.Data.Count;
+                        }
+                        else
+                        {
+                            _logger.LogWarning("Line API returned unsuccessful response: {Message}", apiResponse?.Message);
+                        }
+                    }
+                    catch (JsonException jsonEx)
+                    {
+                        _logger.LogError(jsonEx, "JSON deserialization error for lines. Raw content: {Content}", lineContent);
+                        ViewBag.LineCount = 0;
+                    }
+                }
+                else
+                {
+                    _logger.LogWarning("Line API returned status code: {StatusCode}", lineResponse.StatusCode);
+                }
+
                 return View();
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading dashboard data");
-                // Set default values on error
+                
                 ViewBag.VehicleCount = 0;
                 ViewBag.MaintenanceCount = 0;
                 ViewBag.TotalCost = 0m;
                 ViewBag.ActiveMaintenanceCount = 0;
+                ViewBag.LineCount = 0;
                 ViewBag.RecentMaintenance = new List<object>();
                 ViewBag.VehicleStatus = new List<object>();
                 

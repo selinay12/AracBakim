@@ -1,12 +1,836 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\ui\\views\\maintenance\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|solutionrelative:ui\\views\\maintenance\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\ui\\controllers\\vehiclecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|solutionrelative:ui\\controllers\\vehiclecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\ui\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|solutionrelative:ui\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\ui\\controllers\\maintenancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|solutionrelative:ui\\controllers\\maintenancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\ui\\controllers\\linecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|solutionrelative:ui\\controllers\\linecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\ui\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|solutionrelative:ui\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\ui\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23FFFE67-2C0C-4D94-8755-B59F47F2A3AF}|UI\\UI.csproj|solutionrelative:ui\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\wrapper\\updatevehiclerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\wrapper\\updatevehiclerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\wrapper\\updatelinerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\wrapper\\updatelinerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\wrapper\\updatemaintenancerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\wrapper\\updatemaintenancerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\entity\\line.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\entity\\line.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\entity\\maintenancetracking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\entity\\maintenancetracking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\entity\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\entity\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\maintenancedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\maintenancedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\maintenancewithvehicledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\maintenancewithvehicledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\reportfilterdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\reportfilterdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\vehiclecostreportdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\vehiclecostreportdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\vehicledetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\vehicledetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\vehicledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\vehicledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\yearlycostreportdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\yearlycostreportdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\linedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\linedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.entities\\dtos\\authresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D0812E3-7F4B-4396-A385-3F5BBCF04BA7}|AracBakim.Entities\\AracBakim.Entities.csproj|solutionrelative:aracbakim.entities\\dtos\\authresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\repositories\\vehiclerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\repositories\\vehiclerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\repositories\\repositorymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\repositories\\repositorymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\repositories\\repositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\repositories\\repositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\repositories\\maintenancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\repositories\\maintenancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\repositories\\linerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\repositories\\linerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\interfaces\\ivehiclerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\interfaces\\ivehiclerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\interfaces\\irepositorymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\interfaces\\irepositorymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\interfaces\\imaintenancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\interfaces\\imaintenancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\interfaces\\irepositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\interfaces\\irepositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\interfaces\\ilinerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\interfaces\\ilinerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\contextfactory\\aracbakimdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\contextfactory\\aracbakimdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.dataaccess\\context\\aracbakimdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F820CDEB-95BB-480D-811D-533BD9433EA7}|AracBakim.DataAccess\\AracBakim.DataAccess.csproj|solutionrelative:aracbakim.dataaccess\\context\\aracbakimdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\interfaces\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\interfaces\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\interfaces\\ilineservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\interfaces\\ilineservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\interfaces\\iloggerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\interfaces\\iloggerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\interfaces\\imaintenanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\interfaces\\imaintenanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\interfaces\\iservicemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\interfaces\\iservicemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\interfaces\\ivehicleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\interfaces\\ivehicleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\mapper\\mapperprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\mapper\\mapperprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\concrets\\vehiclemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\concrets\\vehiclemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\concrets\\servicemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\concrets\\servicemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\concrets\\maintenancemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\concrets\\maintenancemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\concrets\\loggermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\concrets\\loggermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|c:\\users\\smyrs\\onedrive\\masa\u00FCst\u00FC\\aracbakim1\\aracbakim.business\\concrets\\linemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6D132D15-B100-4661-89FE-D5550E1877DB}|AracBakim.Business\\AracBakim.Business.csproj|solutionrelative:aracbakim.business\\concrets\\linemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Views\\Maintenance\\Edit.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Maintenance\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Views\\Maintenance\\Edit.cshtml",
+              "RelativeToolTip": "UI\\Views\\Maintenance\\Edit.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-12T13:31:43.053Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "VehicleController.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\VehicleController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\VehicleController.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\VehicleController.cs",
+              "RelativeToolTip": "UI\\Controllers\\VehicleController.cs",
+              "ViewState": "AgIAAIcBAAAAAAAAAAAYwJYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:30:29.771Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ReportController.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\ReportController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\ReportController.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\ReportController.cs",
+              "RelativeToolTip": "UI\\Controllers\\ReportController.cs",
+              "ViewState": "AgIAAFEBAAAAAAAAAAAUwMkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:30:13.406Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LineController.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\LineController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\LineController.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\LineController.cs",
+              "RelativeToolTip": "UI\\Controllers\\LineController.cs",
+              "ViewState": "AgIAAJsBAAAAAAAAAAAAAGwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:28:00.244Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MaintenanceController.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\MaintenanceController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\MaintenanceController.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\MaintenanceController.cs",
+              "RelativeToolTip": "UI\\Controllers\\MaintenanceController.cs",
+              "ViewState": "AgIAAOwBAAAAAAAAAAAAAKIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:59.305Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "UI\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAKEAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:54.906Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\UI\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "UI\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:50.719Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "UpdateVehicleRequest.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Wrapper\\UpdateVehicleRequest.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\Wrapper\\UpdateVehicleRequest.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Wrapper\\UpdateVehicleRequest.cs",
+              "RelativeToolTip": "AracBakim.Entities\\Wrapper\\UpdateVehicleRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:47.085Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UpdateLineRequest.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Wrapper\\UpdateLineRequest.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\Wrapper\\UpdateLineRequest.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Wrapper\\UpdateLineRequest.cs",
+              "RelativeToolTip": "AracBakim.Entities\\Wrapper\\UpdateLineRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:45.418Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UpdateMaintenanceRequest.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Wrapper\\UpdateMaintenanceRequest.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\Wrapper\\UpdateMaintenanceRequest.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Wrapper\\UpdateMaintenanceRequest.cs",
+              "RelativeToolTip": "AracBakim.Entities\\Wrapper\\UpdateMaintenanceRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:44.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MaintenanceTracking.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Entity\\MaintenanceTracking.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\Entity\\MaintenanceTracking.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Entity\\MaintenanceTracking.cs",
+              "RelativeToolTip": "AracBakim.Entities\\Entity\\MaintenanceTracking.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:35.844Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Line.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Entity\\Line.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\Entity\\Line.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Entity\\Line.cs",
+              "RelativeToolTip": "AracBakim.Entities\\Entity\\Line.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:35.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AppUser.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Entity\\AppUser.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\Entity\\AppUser.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\Entity\\AppUser.cs",
+              "RelativeToolTip": "AracBakim.Entities\\Entity\\AppUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:34.219Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MaintenanceWithVehicleDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\MaintenanceWithVehicleDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\MaintenanceWithVehicleDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\MaintenanceWithVehicleDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\MaintenanceWithVehicleDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:31.623Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "RegisterDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\RegisterDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\RegisterDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\RegisterDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\RegisterDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:30.805Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ReportFilterDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\ReportFilterDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\ReportFilterDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\ReportFilterDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\ReportFilterDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:30.002Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "VehicleCostReportDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\VehicleCostReportDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\VehicleCostReportDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\VehicleCostReportDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\VehicleCostReportDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:29.208Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "VehicleDetailDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\VehicleDetailDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\VehicleDetailDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\VehicleDetailDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\VehicleDetailDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:28.316Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "VehicleDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\VehicleDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\VehicleDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\VehicleDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\VehicleDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:27.617Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "YearlyCostReportDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\YearlyCostReportDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\YearlyCostReportDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\YearlyCostReportDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\YearlyCostReportDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:26.806Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MaintenanceDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\MaintenanceDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\MaintenanceDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\MaintenanceDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\MaintenanceDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:25.137Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "LoginDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\LoginDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\LoginDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\LoginDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\LoginDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:23.861Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "LineDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\LineDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\LineDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\LineDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\LineDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:22.777Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AuthResponseDto.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\AuthResponseDto.cs",
+              "RelativeDocumentMoniker": "AracBakim.Entities\\DTOs\\AuthResponseDto.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Entities\\DTOs\\AuthResponseDto.cs",
+              "RelativeToolTip": "AracBakim.Entities\\DTOs\\AuthResponseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:21.697Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "VehicleRepository.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\VehicleRepository.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Repositories\\VehicleRepository.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\VehicleRepository.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Repositories\\VehicleRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:19.485Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "RepositoryManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\RepositoryManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Repositories\\RepositoryManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\RepositoryManager.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Repositories\\RepositoryManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:18.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "RepositoryBase.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\RepositoryBase.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Repositories\\RepositoryBase.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\RepositoryBase.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Repositories\\RepositoryBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:17.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "MaintenanceRepository.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\MaintenanceRepository.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Repositories\\MaintenanceRepository.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\MaintenanceRepository.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Repositories\\MaintenanceRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:16.251Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "LineRepository.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\LineRepository.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Repositories\\LineRepository.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Repositories\\LineRepository.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Repositories\\LineRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:15.427Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "IVehicleRepository.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IVehicleRepository.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Interfaces\\IVehicleRepository.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IVehicleRepository.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Interfaces\\IVehicleRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:13.595Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "IRepositoryManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IRepositoryManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Interfaces\\IRepositoryManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IRepositoryManager.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Interfaces\\IRepositoryManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:12.768Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "IMaintenanceRepository.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IMaintenanceRepository.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Interfaces\\IMaintenanceRepository.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IMaintenanceRepository.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Interfaces\\IMaintenanceRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:11.703Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "IRepositoryBase.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IRepositoryBase.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Interfaces\\IRepositoryBase.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\IRepositoryBase.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Interfaces\\IRepositoryBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:10.89Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ILineRepository.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\ILineRepository.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Interfaces\\ILineRepository.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Interfaces\\ILineRepository.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Interfaces\\ILineRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:09.978Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "AracBakimDbContextFactory.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\ContextFactory\\AracBakimDbContextFactory.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\ContextFactory\\AracBakimDbContextFactory.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\ContextFactory\\AracBakimDbContextFactory.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\ContextFactory\\AracBakimDbContextFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:08.358Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "AracBakimDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Context\\AracBakimDbContext.cs",
+              "RelativeDocumentMoniker": "AracBakim.DataAccess\\Context\\AracBakimDbContext.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.DataAccess\\Context\\AracBakimDbContext.cs",
+              "RelativeToolTip": "AracBakim.DataAccess\\Context\\AracBakimDbContext.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:27:01.833Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "IAuthService.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IAuthService.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Interfaces\\IAuthService.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IAuthService.cs",
+              "RelativeToolTip": "AracBakim.Business\\Interfaces\\IAuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:59.207Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ILineService.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\ILineService.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Interfaces\\ILineService.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\ILineService.cs",
+              "RelativeToolTip": "AracBakim.Business\\Interfaces\\ILineService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:58.33Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "IloggerService.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IloggerService.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Interfaces\\IloggerService.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IloggerService.cs",
+              "RelativeToolTip": "AracBakim.Business\\Interfaces\\IloggerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:57.245Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "IMaintenanceService.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IMaintenanceService.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Interfaces\\IMaintenanceService.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IMaintenanceService.cs",
+              "RelativeToolTip": "AracBakim.Business\\Interfaces\\IMaintenanceService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:56.361Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "IServiceManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IServiceManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Interfaces\\IServiceManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IServiceManager.cs",
+              "RelativeToolTip": "AracBakim.Business\\Interfaces\\IServiceManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:55.009Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "IVehicleService.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IVehicleService.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Interfaces\\IVehicleService.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Interfaces\\IVehicleService.cs",
+              "RelativeToolTip": "AracBakim.Business\\Interfaces\\IVehicleService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:54.066Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "MapperProfile.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Mapper\\MapperProfile.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Mapper\\MapperProfile.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Mapper\\MapperProfile.cs",
+              "RelativeToolTip": "AracBakim.Business\\Mapper\\MapperProfile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:52.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "VehicleManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\VehicleManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Concrets\\VehicleManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\VehicleManager.cs",
+              "RelativeToolTip": "AracBakim.Business\\Concrets\\VehicleManager.cs",
+              "ViewState": "AgIAAE4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:46.199Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "ServiceManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\ServiceManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Concrets\\ServiceManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\ServiceManager.cs",
+              "RelativeToolTip": "AracBakim.Business\\Concrets\\ServiceManager.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:42.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "MaintenanceManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\MaintenanceManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Concrets\\MaintenanceManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\MaintenanceManager.cs",
+              "RelativeToolTip": "AracBakim.Business\\Concrets\\MaintenanceManager.cs",
+              "ViewState": "AgIAALMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:36.572Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "LoggerManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\LoggerManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Concrets\\LoggerManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\LoggerManager.cs",
+              "RelativeToolTip": "AracBakim.Business\\Concrets\\LoggerManager.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAuwDYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:10.639Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "LineManager.cs",
+              "DocumentMoniker": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\LineManager.cs",
+              "RelativeDocumentMoniker": "AracBakim.Business\\Concrets\\LineManager.cs",
+              "ToolTip": "C:\\Users\\smyrs\\OneDrive\\Masa\u00FCst\u00FC\\AracBakim1\\AracBakim.Business\\Concrets\\LineManager.cs",
+              "RelativeToolTip": "AracBakim.Business\\Concrets\\LineManager.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAuwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T13:26:05.618Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

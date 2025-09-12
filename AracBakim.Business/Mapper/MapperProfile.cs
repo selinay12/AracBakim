@@ -14,15 +14,14 @@ namespace AracBakim.Business.Mapper
         public MapperProfile()
         {
             CreateMap<Vehicle, VehicleDto>().ReverseMap();
-            
-            // MaintenanceTracking'den MaintenanceDto'ya mapping (sadece okuma için)
+            CreateMap<Line, LineDto>().ReverseMap();
+            CreateMap<LineCreateDto, Line>();
+            CreateMap<LineUpdateDto, Line>();
             CreateMap<MaintenanceTracking, MaintenanceDto>();
             
-            // MaintenanceDto'dan MaintenanceTracking'e mapping - Vehicle navigation property'sini ignore et
             CreateMap<MaintenanceDto, MaintenanceTracking>()
                 .ForMember(dest => dest.Vehicle, opt => opt.Ignore());
             
-            // MaintenanceCreateDto'dan MaintenanceTracking'e mapping
             CreateMap<MaintenanceCreateDto, MaintenanceTracking>()
                 .ForMember(dest => dest.Vehicle, opt => opt.Ignore());
         }

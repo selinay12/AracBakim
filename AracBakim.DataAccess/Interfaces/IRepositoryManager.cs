@@ -10,6 +10,7 @@ namespace AracBakim.DataAccess.Interfaces
     {
         IVehicleRepository VehicleRepository { get; }
         IMaintenanceRepository MaintenanceRepository { get; }
+        ILineRepository LineRepository { get; }
         void Save();
     }
 }

@@ -22,6 +22,27 @@ namespace AracBakim.DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AracBakim.Entities.Entity.Line", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("LineId")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LineId")
+                        .IsUnique();
+
+                    b.ToTable("Lines");
+                });
+
             modelBuilder.Entity("AracBakim.Entities.Entity.MaintenanceTracking", b =>
                 {
                     b.Property<int>("Id")
@@ -64,10 +85,8 @@ namespace AracBakim.DataAccess.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.Property<string>("LineId")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                    b.Property<int>("LineId")
+                        .HasColumnType("int");
 
                     b.Property<string>("NumberPlate")
                         .IsRequired()
@@ -78,6 +97,8 @@ namespace AracBakim.DataAccess.Migrations
 
                     b.HasIndex("DoorNo")
                         .IsUnique();
+
+                    b.HasIndex("LineId");
 
                     b.HasIndex("NumberPlate")
                         .IsUnique();
@@ -94,6 +115,22 @@ namespace AracBakim.DataAccess.Migrations
                         .IsRequired();
 
                     b.Navigation("Vehicle");
+                });
+
+            modelBuilder.Entity("AracBakim.Entities.Entity.Vehicle", b =>
+                {
+                    b.HasOne("AracBakim.Entities.Entity.Line", "Line")
+                        .WithMany("Vehicles")
+                        .HasForeignKey("LineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Line");
+                });
+
+            modelBuilder.Entity("AracBakim.Entities.Entity.Line", b =>
+                {
+                    b.Navigation("Vehicles");
                 });
 
             modelBuilder.Entity("AracBakim.Entities.Entity.Vehicle", b =>

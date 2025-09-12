@@ -16,11 +16,6 @@ namespace WebApi.Controllers
             _authService = authService;
         }
 
-        /// <summary>
-        /// Kullanıcı girişi
-        /// </summary>
-        /// <param name="loginDto">Giriş bilgileri</param>
-        /// <returns>Giriş sonucu ve JWT token</returns>
         [HttpPost("login")]
         [ProducesResponseType(typeof(AuthResponseDto), 200)]
         [ProducesResponseType(typeof(AuthResponseDto), 400)]
@@ -49,11 +44,7 @@ namespace WebApi.Controllers
             return BadRequest(result);
         }
 
-        /// <summary>
-        /// Kullanıcı kaydı
-        /// </summary>
-        /// <param name="registerDto">Kayıt bilgileri</param>
-        /// <returns>Kayıt sonucu ve JWT token</returns>
+        
         [HttpPost("register")]
         [ProducesResponseType(typeof(AuthResponseDto), 200)]
         [ProducesResponseType(typeof(AuthResponseDto), 400)]
@@ -82,10 +73,7 @@ namespace WebApi.Controllers
             return BadRequest(result);
         }
 
-        /// <summary>
-        /// Kullanıcı çıkışı
-        /// </summary>
-        /// <returns>Çıkış sonucu</returns>
+      
         [HttpPost("logout")]
         [Authorize]
         [ProducesResponseType(typeof(AuthResponseDto), 200)]
@@ -102,11 +90,7 @@ namespace WebApi.Controllers
             return BadRequest(result);
         }
 
-        /// <summary>
-        /// Token yenileme
-        /// </summary>
-        /// <param name="refreshToken">Yenilenecek token</param>
-        /// <returns>Yeni JWT token</returns>
+       
         [HttpPost("refresh-token")]
         [ProducesResponseType(typeof(AuthResponseDto), 200)]
         [ProducesResponseType(typeof(AuthResponseDto), 400)]
@@ -132,10 +116,7 @@ namespace WebApi.Controllers
             return BadRequest(result);
         }
 
-        /// <summary>
-        /// Mevcut kullanıcı bilgilerini getir
-        /// </summary>
-        /// <returns>Kullanıcı bilgileri</returns>
+       
         [HttpGet("me")]
         [Authorize]
         [ProducesResponseType(typeof(UserInfoDto), 200)]

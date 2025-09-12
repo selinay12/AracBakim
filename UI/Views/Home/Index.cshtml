@@ -70,6 +70,25 @@
 </div>
 
 <div class="row">
+    <div class="col-lg-3 col-6">
+        <!-- small box -->
+        <div class="small-box bg-secondary">
+            <div class="inner">
+                <h3>@ViewBag.LineCount</h3>
+                <p>Toplam Hat</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-route"></i>
+            </div>
+            <a asp-controller="Line" asp-action="Index" class="small-box-footer">
+                Detayları Gör <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    <!-- ./col -->
+</div>
+
+<div class="row">
     <div class="col-md-6">
         <div class="card">
             <div class="card-header">
@@ -196,16 +215,22 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <a asp-controller="Vehicle" asp-action="Create" class="btn btn-primary btn-block">
                             <i class="fas fa-plus mr-2"></i>
                             Yeni Araç Ekle
                         </a>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <a asp-controller="Maintenance" asp-action="Create" class="btn btn-success btn-block">
                             <i class="fas fa-tools mr-2"></i>
                             Bakım Kaydı Ekle
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a asp-controller="Line" asp-action="Create" class="btn btn-secondary btn-block">
+                            <i class="fas fa-route mr-2"></i>
+                            Yeni Hat Ekle
                         </a>
                     </div>
                     <div class="col-md-3">

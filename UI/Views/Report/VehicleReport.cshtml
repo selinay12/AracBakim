@@ -140,34 +140,16 @@
                         </div>
                     </div>
 
-                    <!-- Aylık Maliyetler -->
+                    <!-- Aylık Maliyet Grafiği -->
                     @if (report.MonthlyCosts != null && report.MonthlyCosts.Count > 0)
                     {
                         <div class="row mt-3">
                             <div class="col-12">
                                 <h5>Aylık Maliyet Dağılımı</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-striped">
-                                        <thead>
-                                            <tr>
-                                                <th>Ay</th>
-                                                <th>Bakım Sayısı</th>
-                                                <th>Toplam Maliyet</th>
-                                                <th>Ortalama Maliyet</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach (var monthlyCost in report.MonthlyCosts)
-                                            {
-                                                <tr>
-                                                    <td>@monthlyCost.MonthName</td>
-                                                    <td>@monthlyCost.MaintenanceCount</td>
-                                                    <td>@monthlyCost.FormattedTotalCost</td>
-                                                    <td>@monthlyCost.FormattedAverageCost</td>
-                                                </tr>
-                                            }
-                                        </tbody>
-                                    </table>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <canvas id="vehicleMonthlyChart" width="400" height="200"></canvas>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -209,4 +191,83 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            @if (ViewBag.VehicleReport?.MonthlyCosts?.Count > 0)
+            {
+                <text>loadVehicleMonthlyChart(@Model.VehicleId);</text>
+            }
+        });
+
+        function loadVehicleMonthlyChart(vehicleId) {
+            if (!vehicleId) return;
+
+            $.get('/Report/GetMonthlyChartData', { vehicleId: vehicleId })
+                .done(function(data) {
+                    if (data.error) {
+                        console.error('Grafik verisi yüklenirken hata:', data.error);
+                        return;
+                    }
+                    createMonthlyChart('vehicleMonthlyChart', data, 'Aylık Bakım Maliyetleri');
+                })
+                .fail(function() {
+                    console.error('Grafik verisi yüklenemedi');
+                });
+        }
+
+        function createMonthlyChart(canvasId, data, title) {
+            var ctx = document.getElementById(canvasId).getContext('2d');
+            var colors = [
+                'rgba(54, 162, 235, 0.8)', 'rgba(255, 99, 132, 0.8)', 'rgba(255, 205, 86, 0.8)',
+                'rgba(75, 192, 192, 0.8)', 'rgba(153, 102, 255, 0.8)', 'rgba(255, 159, 64, 0.8)',
+                'rgba(199, 199, 199, 0.8)', 'rgba(83, 102, 255, 0.8)', 'rgba(255, 99, 255, 0.8)',
+                'rgba(99, 255, 132, 0.8)', 'rgba(255, 132, 99, 0.8)', 'rgba(132, 99, 255, 0.8)'
+            ];
+            var borderColors = colors.map(color => color.replace('0.8', '1'));
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Aylık Maliyet (₺)',
+                        data: data.data,
+                        backgroundColor: colors,
+                        borderColor: borderColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: title },
+                        legend: { display: true, position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Maliyet: ' + new Intl.NumberFormat('tr-TR', {
+                                        style: 'currency', currency: 'TRY'
+                                    }).format(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return new Intl.NumberFormat('tr-TR', {
+                                        style: 'currency', currency: 'TRY', minimumFractionDigits: 0
+                                    }).format(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
 }

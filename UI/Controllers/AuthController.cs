@@ -23,7 +23,7 @@ namespace UI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Login(LoginDto loginDto)
+        public async Task<IActionResult> LoginStart(LoginDto loginDto)
         {
             if (!ModelState.IsValid)
             {
@@ -48,7 +48,6 @@ namespace UI.Controllers
 
                     if (authResponse?.IsSuccess == true && !string.IsNullOrEmpty(authResponse.Token))
                     {
-                        // Store token in session or cookie
                         HttpContext.Session.SetString("AuthToken", authResponse.Token);
                         HttpContext.Session.SetString("UserEmail", authResponse.User?.Email ?? "");
                         

@@ -19,7 +19,10 @@ namespace AracBakim.Entities.Entity
 
         [Required(ErrorMessage = "Hat ID zorunludur.")]
         [Display(Name = "Hat ID")]
-        public string LineId { get; set; } = string.Empty;
+        public int LineId { get; set; } 
+
+        [ForeignKey("LineId")]
+        public virtual Line Line { get; set; } = null!;
 
         [Required(ErrorMessage = "Plaka zorunludur.")]
         [Display(Name = "Plaka")]

@@ -1,3 +1,4 @@
+using AracBakim.Entities.Entity;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -15,17 +16,16 @@ namespace AracBakim.Entities.DTOs
 
         [Required(ErrorMessage = "Hat ID zorunludur.")]
         [Display(Name = "Hat ID")]
-        public string LineId { get; set; } = string.Empty;
+       
+        public int LineId { get; set; }
 
         [Required(ErrorMessage = "Plaka zorunludur.")]
         [Display(Name = "Plaka")]
         public string NumberPlate { get; set; } = string.Empty;
 
-        // Display Name property
         [NotMapped]
         public string DisplayName => $"{DoorNo} - {NumberPlate} ({LineId})";
 
-        // İlişkili veriler
         public decimal TotalMaintenanceCost { get; set; } 
         public int TotalMaintenanceCount { get; set; }
         public DateTime? LastMaintenanceDate { get; set; }
@@ -40,7 +40,7 @@ namespace AracBakim.Entities.DTOs
 
         [Required(ErrorMessage = "Hat ID zorunludur.")]
         [Display(Name = "Hat ID")]
-        public string LineId { get; set; } = string.Empty;
+        public int LineId { get; set; }
 
         [Required(ErrorMessage = "Plaka zorunludur.")]
         [Display(Name = "Plaka")]
@@ -57,7 +57,7 @@ namespace AracBakim.Entities.DTOs
 
         [Required(ErrorMessage = "Hat ID zorunludur.")]
         [Display(Name = "Hat ID")]
-        public string LineId { get; set; } = string.Empty;
+        public int LineId { get; set; }
 
         [Required(ErrorMessage = "Plaka zorunludur.")]
         [Display(Name = "Plaka")]

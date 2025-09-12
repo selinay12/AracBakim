@@ -1,0 +1,80 @@
+@model AracBakim.Entities.DTOs.LineDto
+
+@{
+    ViewData["Title"] = "Hat Detayı";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Hat Bilgileri</h3>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-4">ID:</dt>
+                            <dd class="col-sm-8">@Model.Id</dd>
+
+                            <dt class="col-sm-4">Hat ID:</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge badge-primary">@Model.LineId</span>
+                            </dd>
+
+                            <dt class="col-sm-4">Görüntüleme Adı:</dt>
+                            <dd class="col-sm-8">@Model.DisplayName</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">İstatistikler</h3>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-6">Araç Sayısı:</dt>
+                            <dd class="col-sm-6">
+                                <span class="badge badge-info badge-lg">@Model.VehicleCount</span>
+                            </dd>
+
+                            <dt class="col-sm-6">Toplam Bakım Maliyeti:</dt>
+                            <dd class="col-sm-6">
+                                <span class="badge badge-success badge-lg">@Model.TotalMaintenanceCost.ToString("C")</span>
+                            </dd>
+
+                            <dt class="col-sm-6">Toplam Bakım Sayısı:</dt>
+                            <dd class="col-sm-6">
+                                <span class="badge badge-warning badge-lg">@Model.TotalMaintenanceCount</span>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">İşlemler</h3>
+                    </div>
+                    <div class="card-body">
+                        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Düzenle
+                        </a>
+                        <a href="@Url.Action("Delete", new { id = Model.Id })" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Sil
+                        </a>
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Geri Dön
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
